@@ -252,7 +252,7 @@ button.blkbtn{height:32px}
 .footerrow{margin-top:6px;line-height:2}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver22</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver23</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div class="headpills"><span id="flagcount" class="score"></span><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
@@ -1338,7 +1338,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver22 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver23 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1658,22 +1658,28 @@ ev.preventDefault();
 next();
 });
 // スマホ：カードを左右スワイプで判定（左=覚えた、右=覚えてない、どちらも次へ）
+// 判定した単語は今の一巡のリストから外すので、シャッフル中でも同じ単語を行き来しない。
 function swipeJudge(dir){
 const e = cur(); if(!e) return;
 const k = fkey(e);
 if(dir < 0){
-if(learned[k]){ next(); return;}
-const wasReviewing = reviewing;
-toggleLearned();
-if(wasReviewing) next();
+setLearnedFlag(e);
 } else {
-if(flags[k]){ next(); return;}
-const wasReviewing = reviewing;
-toggleNotLearned();
-if(!wasReviewing && reviewing) return;
-const now = cur();
-if(now && fkey(now) === k) next();
+flags[k] = true; saveFlags();
+if(learned[k]){ delete learned[k]; saveLearned();}
+const keepAuto = autoReview; autoReview = false;
+queueForReview(k);
+autoReview = keepAuto;
 }
+list.splice(idx, 1);
+reveal = 1; quiz = null; spell = null;
+if(list.length === 0){
+if(reviewing){ endReview(); return;}
+buildBlockList(true);
+return;
+}
+if(idx >= list.length) idx = 0;
+render();
 }
 (function(){
 const cardEl = document.getElementById("card");

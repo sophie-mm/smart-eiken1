@@ -252,7 +252,7 @@ button.blkbtn{height:32px}
 .footerrow{margin-top:6px;line-height:2}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver26</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver27</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
@@ -675,6 +675,7 @@ let savedList = null, savedIdx = 0;
 function missCount(e){ return miss[fkey(e)] || 0;}
 function missCountAll(){ return Object.keys(miss).filter(k => miss[k] > 0 && CUR_KEYS.has(k)).length;}
 function queueForReview(k){
+if(reviewing) return false;
 if(isSnoozedKey(k)) return false;
 if(!reviewq.includes(k)){ reviewq.push(k); saveReviewQ();}
 if(autoReview && reviewCount() >= 5 &&!reviewing){ startReview(); return true;}
@@ -1025,23 +1026,19 @@ tools.innerHTML = flagButtonsHtml(e) + (done
 function revealMore(){ const e=cur(); if(!e) return; reveal = Math.min(reveal+1, hintLetters(e.w)); render();}
 function revealAll(){ const e=cur(); if(!e) return; reveal = hintLetters(e.w); render();}
 function makeQuiz(e){
-const key = idx + "|" + quizDir;
+const key = idx + "|" + quizDir + "|" + e._i;
 if(quiz && quiz.key === key) return quiz;
-// 選択肢は今のブロックから。3語しかないブロックNo.167では足りない分を
-// 同じ種類の全体（単語なら単語全体、フレーズならフレーズ全体）から補う
-// （4択が必ず作れるようにする）。
-let pool;
-if(quizDir==="j2e"){
-pool = list.filter(x => x._i!==e._i && x.w.toLowerCase()!==e.w.toLowerCase());
-} else {
-pool = list.filter(x => x._i!==e._i && x.mean!==e.mean);
-}
-let distract = shuffleArr(pool).slice(0,3);
-if(distract.length < 3){
+// 選択肢はブロック内ではなく全体から（単語なら単語全体、フレーズならフレーズ全体）
 const isPh = e.cat !== "word";
-const extra = shuffleArr(DATA.filter(x => (x.cat !== "word")===isPh && x._i!==e._i &&!distract.some(d=>d._i===x._i) &&
-(quizDir==="j2e"? x.w.toLowerCase()!==e.w.toLowerCase(): x.mean!==e.mean)));
-distract = distract.concat(extra.slice(0, 3-distract.length));
+const pool = DATA.filter(x => (x.cat !== "word")===isPh && x._i!==e._i &&
+(quizDir==="j2e"? x.w.toLowerCase()!==e.w.toLowerCase(): x.mean!==e.mean));
+const distract = [];
+const seen = new Set();
+for(const x of shuffleArr(pool)){
+const v = quizDir==="j2e"? x.w.toLowerCase(): x.mean;
+if(seen.has(v)) continue;
+seen.add(v); distract.push(x);
+if(distract.length >= 3) break;
 }
 const choices = shuffleArr([e].concat(distract));
 quiz = {key:key, choices:choices, answered:false, pickedI:null, correctI:e._i};
@@ -1339,7 +1336,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver26 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver27 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1668,7 +1665,7 @@ setLearnedFlag(e);
 } else {
 flags[k] = true; saveFlags();
 if(learned[k]){ delete learned[k]; saveLearned();}
-if(!reviewq.includes(k) &&!isSnoozedKey(k)){ reviewq.push(k); saveReviewQ();}
+if(!reviewing &&!reviewq.includes(k) &&!isSnoozedKey(k)){ reviewq.push(k); saveReviewQ();}
 }
 list.splice(idx, 1);
 reveal = 1; quiz = null; spell = null;

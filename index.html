@@ -252,7 +252,7 @@ button.blkbtn{height:32px}
 .footerrow{margin-top:6px;line-height:2}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver27</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver28</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
@@ -592,6 +592,7 @@ let reveal = 1;
 let quiz = null;
 let spell = null;
 let quizScore = {ok:0, total:0}, spellScore = {ok:0, total:0};
+let removedStack = [];
 
 function saveFlags(){ try { const t = JSON.stringify(flags); localStorage.setItem(FLAG_KEY, t); localStorage.setItem(FLAG_MIRROR_KEY, t);} catch(e){}}
 function flagCount(){ return Object.keys(flags).filter(k => flags[k] && CUR_KEYS.has(k)).length;}
@@ -829,6 +830,7 @@ showView("study"); render(); window.scrollTo(0,0);
 // ブロックでは、空リストにならないよう全ブロックを出す。
 let passExcludesLearned = false;
 function buildBlockList(includeLearned){
+removedStack = [];
 if(reviewing) exitReviewState();
 const base = DATA.filter(e => e.blk===currentBlock && (!flagOnly || flags[fkey(e)]) && (missMin===0 || missCount(e) >= missMin) &&!isSnoozed(e));
 const eligible = base.filter(e => !learned[fkey(e)]);
@@ -1149,6 +1151,7 @@ render(); return;
 setLearnedFlag(e);
 if(reviewing){ render(); return;}
 if(flagOnly){ buildBlockList(); return;}
+removedStack.push({e:e, idx:idx, list:list});
 list.splice(idx, 1);
 if(list.length === 0){
 buildBlockList(true);
@@ -1336,7 +1339,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver27 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver28 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1404,8 +1407,19 @@ r.onload = () => { importBackupJsonText(String(r.result || ""));};
 r.onerror = () => { showBackupMsg("ファイルを読めませんでした。");};
 r.readAsText(file);
 }
-function prev(){ if(!list.length) return; idx = (idx-1+list.length)%list.length; reveal=1; quiz=null; spell=null; render();}
+function prev(){
+const top = removedStack[removedStack.length-1];
+if(top && top.list === list){
+removedStack.pop();
+idx = Math.min(top.idx, list.length);
+list.splice(idx, 0, top.e);
+reveal=1; quiz=null; spell=null; render(); return;
+}
+if(!list.length) return;
+idx = (idx-1+list.length)%list.length; reveal=1; quiz=null; spell=null; render();
+}
 function next(){
+removedStack = [];
 if(!list.length) return;
 if(reviewing && idx >= list.length-1){ endReview(); return;}
 if(!reviewing && passExcludesLearned && idx >= list.length-1){
@@ -1667,6 +1681,7 @@ flags[k] = true; saveFlags();
 if(learned[k]){ delete learned[k]; saveLearned();}
 if(!reviewing &&!reviewq.includes(k) &&!isSnoozedKey(k)){ reviewq.push(k); saveReviewQ();}
 }
+removedStack.push({e:e, idx:idx, list:list});
 list.splice(idx, 1);
 reveal = 1; quiz = null; spell = null;
 if(list.length === 0){

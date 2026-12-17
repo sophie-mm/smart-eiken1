@@ -43,12 +43,12 @@ button.cell{width:100%;margin:0;padding:10px 4px;border-radius:10px;background:#
 button.cell:hover{background:#eef2ff;border-color:#818cf8}
 .cellnum{font-size:14px;font-weight:bold;color:#1e293b}
 .cellbtns{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;padding:8px 4px}
-button.blkbtn{font-size:21px;font-weight:bold;line-height:1;padding:0;width:56px;height:56px;margin:0;border-radius:10px;background:#eef2ff;border-color:#c7d2fe}
+button.blkbtn{box-sizing:border-box;font-size:21px;font-weight:bold;line-height:1;padding:0;width:56px;height:56px;margin:0;border-radius:10px;background:#eef2ff;border-color:#c7d2fe}
 .blkflow{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:6px}
 .blkflow .blkbtn{display:none}
 .blkflow .blkbtn.show{display:block}
 button.posbox{cursor:pointer;font-family:inherit;margin:0;box-shadow:none}
-.posbox{width:56px;height:56px;border-radius:10px;background:#e2e8f0;color:#1e293b;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px;box-sizing:border-box}
+.posbox{box-sizing:border-box;width:56px;height:56px;border-radius:10px;background:#e2e8f0;color:#1e293b;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px;box-sizing:border-box}
 .posbox .pl{font-size:14px;word-break:break-all}
 .posbox .pl.long{font-size:11px}
 .posbox .lv{font-size:11px;color:#92400e}
@@ -259,7 +259,7 @@ button.blkbtn{height:32px}
 .footerrow{margin-top:6px;line-height:2}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver32</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver33</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
@@ -1228,7 +1228,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver32 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver33 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");

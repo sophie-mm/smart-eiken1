@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#052e16">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,138 +11,138 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>SMART 英検1級 語彙</title>
 <style>
-body{font-family:"UDデジタル教科書体 NK","UD デジタル 教科書体 NK","BIZ UDPGothic","BIZ UD Gothic","UD Shin Go","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;max-width:980px;margin:8px auto;padding:0 10px 24px;line-height:1.9;color:#1e293b;background:#f1f5f9}
-h1{font-size:22px;color:#0f172a;margin:6px 0 2px}
-h1 .ttl-badge{display:inline-block;background:#0f172a;color:#fff;font-size:13px;font-weight:bold;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:8px}
-h1 .ttl-badge.ver{background:#4f46e5}
+body{font-family:"UDデジタル教科書体 NK","UD デジタル 教科書体 NK","BIZ UDPGothic","BIZ UD Gothic","UD Shin Go","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;max-width:980px;margin:8px auto;padding:0 10px 24px;line-height:1.9;color:#1c2b21;background:#eef7f0}
+h1{font-size:22px;color:#052e16;margin:6px 0 2px}
+h1 .ttl-badge{display:inline-block;background:#052e16;color:#fff;font-size:13px;font-weight:bold;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:8px}
+h1 .ttl-badge.ver{background:#15803d}
 h1 .hdbtn{font-size:12px;padding:3px 10px;margin:0 0 0 6px;vertical-align:middle;white-space:nowrap}
-button{font-size:16px;padding:11px 20px;margin:4px 6px 4px 0;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.08)}
-button:hover{background:#eef2ff;border-color:#818cf8}
-button.on{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:bold}
+button{font-size:16px;padding:11px 20px;margin:4px 6px 4px 0;border-radius:12px;border:1px solid #c3d9c9;background:#fff;color:#1c2b21;cursor:pointer;box-shadow:0 1px 3px rgba(5,46,22,.08)}
+button:hover{background:#f0fdf4;border-color:#4ade80}
+button.on{background:#15803d;border-color:#15803d;color:#fff;font-weight:bold}
 button:disabled{opacity:.45;cursor:default}
 button.accent-mint{border-color:#5eead4}
 button.accent-mint.on{background:#0d9488;border-color:#0d9488;color:#fff}
-button.accent-lav{border-color:#c4b5fd}
-button.accent-lav.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+button.accent-lav{border-color:#5eead4}
+button.accent-lav.on{background:#0f766e;border-color:#0f766e;color:#fff}
 button.accent-peach{border-color:#fcd34d}
 button.accent-peach.on{background:#d97706;border-color:#d97706;color:#fff}
-#f-flag.on{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:bold}
-#f-shuffle.on{background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:bold}
+#f-flag.on{background:#15803d;border-color:#15803d;color:#fff;font-weight:bold}
+#f-shuffle.on{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:bold}
 .headpills{margin:4px 0}
 .headpills .score{margin-right:6px}
 .group{margin:8px 0}
 .topduo{display:block}
-.grouphead{display:flex;align-items:baseline;gap:10px;background:#0f172a;color:#fff;border-radius:12px 12px 0 0;padding:10px 14px}
+.grouphead{display:flex;align-items:baseline;gap:10px;background:#052e16;color:#fff;border-radius:12px 12px 0 0;padding:10px 14px}
 .grouphead h2{font-size:18px;margin:0;color:#fff}
-.grouphead .gsub{font-size:13px;color:#cbd5e1}
-table.grid{width:100%;border-collapse:separate;border-spacing:4px;background:#fff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:8px}
-table.grid th{font-size:12px;color:#64748b;padding:2px 4px;text-align:center}
+.grouphead .gsub{font-size:13px;color:#c3d9c9}
+table.grid{width:100%;border-collapse:separate;border-spacing:4px;background:#fff;border:1px solid #dcebe0;border-top:none;border-radius:0 0 12px 12px;padding:8px}
+table.grid th{font-size:12px;color:#5f7a68;padding:2px 4px;text-align:center}
 table.grid td{padding:0;text-align:center;vertical-align:middle}
-table.grid td.catcell{font-size:14px;font-weight:bold;color:#334155;width:64px;text-align:left;padding-left:6px}
-button.cell{width:100%;margin:0;padding:10px 4px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;box-shadow:none}
-button.cell:hover{background:#eef2ff;border-color:#818cf8}
-.cellnum{font-size:14px;font-weight:bold;color:#1e293b}
+table.grid td.catcell{font-size:14px;font-weight:bold;color:#2f4636;width:64px;text-align:left;padding-left:6px}
+button.cell{width:100%;margin:0;padding:10px 4px;border-radius:10px;background:#f4faf5;border:1px solid #dcebe0;box-shadow:none}
+button.cell:hover{background:#f0fdf4;border-color:#4ade80}
+.cellnum{font-size:14px;font-weight:bold;color:#1c2b21}
 .cellbtns{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;padding:8px 4px}
-button.blkbtn{box-sizing:border-box;font-size:21px;font-weight:bold;line-height:1;padding:0;width:56px;height:56px;margin:0;border-radius:10px;background:#eef2ff;border-color:#c7d2fe}
-.blkflow{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:6px}
+button.blkbtn{box-sizing:border-box;font-size:21px;font-weight:bold;line-height:1;padding:0;width:56px;height:56px;margin:0;border-radius:10px;background:#f0fdf4;border-color:#bbf7d0}
+.blkflow{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;background:#fff;border:1px solid #dcebe0;border-top:none;border-radius:0 0 12px 12px;padding:6px}
 .blkflow .blkbtn{display:none}
 .blkflow .blkbtn.show{display:block}
 button.posbox{cursor:pointer;font-family:inherit;margin:0;box-shadow:none}
-.posbox{box-sizing:border-box;width:56px;height:56px;border-radius:10px;background:#e2e8f0;color:#1e293b;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px;box-sizing:border-box}
+.posbox{box-sizing:border-box;width:56px;height:56px;border-radius:10px;background:#dcebe0;color:#1c2b21;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:2px;box-sizing:border-box}
 .posbox .pl{font-size:14px;word-break:break-all}
 .posbox .pl.long{font-size:11px}
 .posbox .lv{font-size:11px;color:#92400e}
 @media (max-width:700px){button.blkbtn{width:48px;height:48px;font-size:19px}.posbox{width:48px;height:48px}.posbox .pl{font-size:12px}.posbox .pl.long{font-size:10px}}
-button.blkbtn:hover{background:#e0e7ff;border-color:#818cf8}
+button.blkbtn:hover{background:#dcfce7;border-color:#4ade80}
 .startbtn{background:#facc15;border-color:#eab308;color:#422006;font-weight:bold}
-.cellbtns .cellwords{flex-basis:100%;font-size:12px;color:#64748b;text-align:left}
-.cellwords{font-size:12px;color:#64748b}
-.emptycell{font-size:14px;color:#cbd5e1}
+.cellbtns .cellwords{flex-basis:100%;font-size:12px;color:#5f7a68;text-align:left}
+.cellwords{font-size:12px;color:#5f7a68}
+.emptycell{font-size:14px;color:#c3d9c9}
 .wlrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:4px 0;font-size:15px;padding:8px 12px}
 .wlw{font-weight:bold;flex:none;min-width:96px}
-.wlm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569;font-size:14px}
+.wlm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4b6353;font-size:14px}
 .wlrow .badge{margin:0;flex:none}
 .wlhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
 .wlhead button{font-size:13px;padding:6px 10px;margin:0}
-.wlhead h2{font-size:20px;color:#0f172a;margin:4px 0;width:100%}
+.wlhead h2{font-size:20px;color:#052e16;margin:4px 0;width:100%}
 .blocknav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
 .blocknav button{font-size:13px;padding:6px 10px;margin:0}
 .blkprog{flex:1;min-width:220px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.blktitle{font-size:14px;font-weight:bold;color:#0f172a;white-space:nowrap}
-.blkbar{position:relative;flex:1;min-width:140px;height:14px;border-radius:999px;overflow:hidden;background:#cbd5e1;display:flex}
+.blktitle{font-size:14px;font-weight:bold;color:#052e16;white-space:nowrap}
+.blkbar{position:relative;flex:1;min-width:140px;height:14px;border-radius:999px;overflow:hidden;background:#c3d9c9;display:flex}
 .blkbar .seg{height:100%}
 .seg-learned{background:#22c55e}
 .seg-notlearned{background:#f43f5e}
-.seg-unchecked{background:#cbd5e1}
-.blkticks{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent calc(100% - 1px),rgba(15,23,42,.30) calc(100% - 1px));background-size:10% 100%;background-repeat:repeat-x;pointer-events:none}
-.bpleg{flex-basis:100%;font-size:12px;color:#475569;display:flex;flex-wrap:wrap;gap:2px 14px}
+.seg-unchecked{background:#c3d9c9}
+.blkticks{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent calc(100% - 1px),rgba(5,46,22,.30) calc(100% - 1px));background-size:10% 100%;background-repeat:repeat-x;pointer-events:none}
+.bpleg{flex-basis:100%;font-size:12px;color:#4b6353;display:flex;flex-wrap:wrap;gap:2px 14px}
 .bpleg .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.card{border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0;background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.06)}
-.kw{font-size:13px;color:#64748b} .en{font-size:18px} .jp{font-size:16px;color:#1e293b}
+.card{border:1px solid #dcebe0;border-radius:16px;padding:16px;margin:12px 0;background:#fff;box-shadow:0 2px 10px rgba(5,46,22,.06)}
+.kw{font-size:13px;color:#5f7a68} .en{font-size:18px} .jp{font-size:16px;color:#1c2b21}
 .badge{display:inline-block;font-size:12px;font-weight:bold;padding:2px 10px;border-radius:999px;margin:2px 4px 2px 0}
 .badge-pink{background:#fce7f3;color:#9d174d}
-.badge-lav{background:#ede9fe;color:#5b21b6}
+.badge-lav{background:#ccfbf1;color:#115e59}
 .badge-mint{background:#ccfbf1;color:#0f766e}
 .badge-star{background:#fef3c7;color:#92400e}
 .badge-miss{background:#ffe4e6;color:#9f1239}
 .badge-learned{background:#dcfce7;color:#166534}
 .badge-notlearned{background:#fce7f3;color:#9d174d}
-.badge-basic{background:#e0f2fe;color:#075985}
-.word{font-size:30px;font-weight:bold;line-height:1.4;color:#0f172a}
+.badge-basic{background:#dcfce7;color:#166534}
+.word{font-size:30px;font-weight:bold;line-height:1.4;color:#052e16}
 .wordrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 button.speak{font-size:14px;padding:5px 10px;margin:0;white-space:nowrap}
-.mean{font-size:18px;margin:6px 0;color:#1e293b}
-.note{font-size:13px;color:#64748b;line-height:1.6}
+.mean{font-size:18px;margin:6px 0;color:#1c2b21}
+.note{font-size:13px;color:#5f7a68;line-height:1.6}
 .note .countpill{margin-right:8px;vertical-align:middle}
 .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px}
 .nav button{font-size:13px;padding:6px 4px;margin:2px 2px 2px 0}
 .nav .score{font-size:13px;padding:3px 8px}
-.progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0 2px}
-.progress>div{height:100%;background:linear-gradient(90deg,#4f46e5,#0d9488,#d97706);border-radius:999px;transition:width .3s}
+.progress{height:10px;background:#dcebe0;border-radius:999px;overflow:hidden;margin:8px 0 2px}
+.progress>div{height:100%;background:linear-gradient(90deg,#16a34a,#0d9488,#65a30d);border-radius:999px;transition:width .3s}
 #reviewbanner{display:none;align-items:center;justify-content:space-between;gap:8px;background:#ffe4e6;border:1px solid #fda4af;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:16px;font-weight:bold;color:#9f1239}
 #reviewbanner button{margin:0;white-space:nowrap}
-.countpill{display:inline-block;background:#e0e7ff;color:#3730a3;font-size:14px;font-weight:bold;padding:3px 14px;border-radius:999px}
+.countpill{display:inline-block;background:#dcfce7;color:#166534;font-size:14px;font-weight:bold;padding:3px 14px;border-radius:999px}
 .cardcount{white-space:nowrap}
 .cardcount-top{text-align:right;margin-bottom:2px}
-.exline{margin:6px 0;padding:8px 12px;background:#f8fafc;border-radius:12px}
-.exen{font-size:16px} .exjp{font-size:15px;color:#475569}
-.choices button{display:block;width:100%;text-align:left;margin:8px 0;font-size:16px;border-color:#c7d2fe}
+.exline{margin:6px 0;padding:8px 12px;background:#f4faf5;border-radius:12px}
+.exen{font-size:16px} .exjp{font-size:15px;color:#4b6353}
+.choices button{display:block;width:100%;text-align:left;margin:8px 0;font-size:16px;border-color:#bbf7d0}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .qrow p{margin:0;flex:1}
 .qrow button{margin:0;white-space:nowrap;flex:none}
 .choices button.correct{background:#ccfbf1;border-color:#0d9488;color:#134e4a;font-weight:bold}
 .choices button.wrong{background:#ffe4e6;border-color:#f43f5e;color:#9f1239}
-.result{margin-top:10px;padding:10px 12px;border-radius:14px;background:#f8fafc}
+.result{margin-top:10px;padding:10px 12px;border-radius:14px;background:#f4faf5}
 .result.ok{background:#ccfbf1;color:#134e4a} .result.ng{background:#ffe4e6;color:#9f1239}
 .wrongline{margin-top:8px;padding:8px 12px;border-radius:12px;background:#ffe4e6;color:#9f1239;font-size:15px;line-height:1.7}
-input[type=text],select{font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#1e293b}
+input[type=text],select{font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #c3d9c9;background:#fff;color:#1c2b21}
 input[type=text]{width:100%;box-sizing:border-box}
-input[type=text]:focus,select:focus{outline:none;border-color:#4f46e5}
+input[type=text]:focus,select:focus{outline:none;border-color:#15803d}
 .searchres button{display:block;width:100%;text-align:left;margin:4px 0;font-size:14px;padding:8px 12px}
-.hint{font-size:26px;letter-spacing:4px;font-weight:bold;color:#4c1d95} .hintdiv{border:none;border-top:2px solid #c7d2fe;margin:12px 0}
+.hint{font-size:26px;letter-spacing:4px;font-weight:bold;color:#134e4a} .hintdiv{border:none;border-top:2px solid #bbf7d0;margin:12px 0}
 select{margin:4px 6px 4px 0}
-.score{display:inline-block;font-size:14px;color:#3730a3;background:#e0e7ff;padding:3px 12px;border-radius:999px;font-weight:bold}
-.filterbox{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;box-shadow:0 1px 3px rgba(15,23,42,.06);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.score{display:inline-block;font-size:14px;color:#166534;background:#dcfce7;padding:3px 12px;border-radius:999px;font-weight:bold}
+.filterbox{background:#fff;border:1px solid #dcebe0;border-radius:12px;padding:8px 10px;box-shadow:0 1px 3px rgba(5,46,22,.06);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .filterbox label{display:inline-flex;align-items:center;gap:4px;font-size:13px;margin:0}
 .filterbox select{font-size:13px;padding:6px 8px;margin:0}
 .filterbox button{font-size:13px;padding:6px 10px;margin:0}
 .filterbox .score{font-size:13px;padding:3px 8px}
 .modebox{margin-top:8px}
-button.resetbtn{font-size:11px;padding:2px 8px;color:#94a3b8;background:transparent;border:1px solid #e2e8f0;box-shadow:none;margin:0}
+button.resetbtn{font-size:11px;padding:2px 8px;color:#8aa695;background:transparent;border:1px solid #dcebe0;box-shadow:none;margin:0}
 .footerrow{margin-top:10px;text-align:right}
 .footerrow button{margin-left:6px}
-#helpview h2{font-size:20px;color:#0f172a;margin:8px 0 4px}
-#helpview h3{font-size:16px;color:#0f172a;margin:18px 0 4px}
-#helpview p{font-size:14px;line-height:1.8;margin:4px 0;color:#1e293b}
+#helpview h2{font-size:20px;color:#052e16;margin:8px 0 4px}
+#helpview h3{font-size:16px;color:#052e16;margin:18px 0 4px}
+#helpview p{font-size:14px;line-height:1.8;margin:4px 0;color:#1c2b21}
 #helpview ul{font-size:14px;line-height:1.8;margin:4px 0;padding-left:22px}
 #helpview li{margin:2px 0}
 
 /* --- スマホ対応・かっこいい仕上げ (ver17) --- */
-body{background:linear-gradient(180deg,#0f172a 0,#1e293b 180px,#eef2ff 420px,#f1f5f9 100%);background-attachment:fixed}
+body{background:linear-gradient(180deg,#052e16 0,#14532d 180px,#dcfce7 420px,#f0fdf4 100%);background-attachment:fixed}
 h1{color:#fff}
-.headpills .score{box-shadow:0 2px 8px rgba(15,23,42,.25)}
-.grouphead{background:linear-gradient(90deg,#0f172a,#3730a3 60%,#0d9488)}
-.card{border:none;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.14)}
+.headpills .score{box-shadow:0 2px 8px rgba(5,46,22,.25)}
+.grouphead{background:linear-gradient(90deg,#052e16,#166534 60%,#0d9488)}
+.card{border:none;border-radius:20px;box-shadow:0 10px 30px rgba(5,46,22,.14)}
 button{border-radius:14px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{transform:scale(.97)}
 #learnedbtn{border:2px solid #22c55e;color:#166534;font-weight:bold}
@@ -177,8 +177,8 @@ button.speak{padding:8px 12px;font-size:14px}
 .nav{gap:4px}
 .nav button{flex:1 1 auto;font-size:14px;padding:11px 4px;margin:0}
 .nav .score{flex:none;align-self:center}
-#tools{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(241,245,249,0),rgba(241,245,249,.94) 30%)}
-#tools button{flex:1 1 40%;margin:0;padding:15px 6px;font-size:16px;border-radius:16px;box-shadow:0 6px 16px rgba(15,23,42,.16)}
+#tools{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(238,247,240,0),rgba(238,247,240,.94) 30%)}
+#tools button{flex:1 1 40%;margin:0;padding:15px 6px;font-size:16px;border-radius:16px;box-shadow:0 6px 16px rgba(5,46,22,.16)}
 .modebox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .modebox button{margin:0;padding:12px 2px;font-size:13px;border-radius:14px}
 .filterbox{gap:6px;padding:8px}
@@ -194,25 +194,25 @@ button.speak{padding:8px 12px;font-size:14px}
 input[type=text],select{font-size:16px;padding:13px 12px;border-radius:14px}
 #customview button,#helpview button{padding:12px 16px}
 .footerrow{text-align:left;line-height:2.2}
-#searchbox input{box-shadow:0 6px 18px rgba(15,23,42,.20)}
+#searchbox input{box-shadow:0 6px 18px rgba(5,46,22,.20)}
 }
 
 /* --- ver18: 丸数字なし・配置改善 --- */
-.modebox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(15,23,42,.88);padding:6px;border-radius:18px;margin:10px 0 8px;box-shadow:0 8px 22px rgba(15,23,42,.28)}
-.modebox button{margin:0;padding:9px 2px 7px;border:none;background:transparent;color:#cbd5e1;box-shadow:none;border-radius:13px;line-height:1.25}
+.modebox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(5,46,22,.92);padding:6px;border-radius:18px;margin:10px 0 8px;box-shadow:0 8px 22px rgba(5,46,22,.28)}
+.modebox button{margin:0;padding:9px 2px 7px;border:none;background:transparent;color:#c3d9c9;box-shadow:none;border-radius:13px;line-height:1.25}
 .modebox button:hover{background:rgba(255,255,255,.10)}
 .modebox button .men{display:block;font-size:15px;font-weight:800;letter-spacing:1.5px}
 .modebox button .mja{display:block;font-size:11px;opacity:.8}
-.modebox button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.55)}
-.modebox button.accent-lav.on{background:linear-gradient(135deg,#7c3aed,#c026d3)}
+.modebox button.on{background:linear-gradient(135deg,#15803d,#16a34a);color:#fff;box-shadow:0 4px 14px rgba(21,128,61,.55)}
+.modebox button.accent-lav.on{background:linear-gradient(135deg,#0f766e,#14b8a6)}
 .modebox button.accent-mint.on{background:linear-gradient(135deg,#0d9488,#22c55e)}
 .modebox button.accent-peach.on{background:linear-gradient(135deg,#d97706,#f43f5e)}
-button.blkbtn{font-weight:800;color:#3730a3;background:#fff;border:1.5px solid #c7d2fe;min-width:36px;width:auto;padding:7px 6px;font-variant-numeric:tabular-nums}
-button.blkbtn:hover{background:#e0e7ff}
+button.blkbtn{font-weight:800;color:#166534;background:#fff;border:1.5px solid #bbf7d0;min-width:36px;width:auto;padding:7px 6px;font-variant-numeric:tabular-nums}
+button.blkbtn:hover{background:#dcfce7}
 .nav{gap:6px;margin:4px 0}
 .nav button{margin:0}
 .nav .navmain{flex:1 1 38%;font-size:16px;font-weight:bold;padding:13px 6px}
-.nav .navnext{background:linear-gradient(135deg,#0f172a,#3730a3);color:#fff;border-color:#0f172a}
+.nav .navnext{background:linear-gradient(135deg,#14532d,#15803d);color:#fff;border-color:#14532d}
 .card{min-height:260px}
 @media (max-width:640px){
 .modebox{margin:8px 0 6px}
@@ -260,9 +260,56 @@ button.blkbtn{height:32px}
 }
 .blkflow button.blkbtn,.blkflow button.posbox{box-sizing:border-box;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;margin:0;flex:0 0 auto}
 @media (max-width:700px){.blkflow button.blkbtn,.blkflow button.posbox{width:48px;height:48px;min-width:48px;min-height:48px}}
+/* --- ver35: CEFR×品詞絞り込み・★付け外し --- */
+#cefrfilter{margin:8px 0;background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(5,46,22,.20)}
+#cefrfilter .cefrtitle{font-weight:bold;color:#14532d;font-size:15px}
+#cefrfilter label{font-size:13px;color:#2f4636}
+#cefrfilter select{font-size:14px;padding:7px 8px;margin:0}
+#cefrfilter button{font-size:14px;padding:8px 12px;margin:0}
+#f-staronly{border-color:#fcd34d;color:#92400e;font-weight:bold}
+#f-staronly.on{background:#f59e0b;border-color:#d97706;color:#fff}
+div.wlrow{padding:0;background:transparent;border:none;box-shadow:none}
+.wlmain{flex:1;display:flex;align-items:center;gap:8px;text-align:left;margin:0;min-width:0;font-size:15px;padding:8px 12px}
+.wlstar{flex:none;margin:0;padding:8px 12px;font-size:18px;line-height:1;color:#8aa695}
+.wlstar.on{color:#d97706;background:#fef3c7;border-color:#fcd34d}
+button.starbadge{border:none;cursor:pointer;font-family:inherit}
+button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
+#starbtn{border:2px solid #fcd34d;color:#92400e;font-weight:bold}
+#starbtn.on{background:#f59e0b;border-color:#d97706;color:#fff}
+@media (max-width:640px){#cefrfilter{gap:6px}#cefrfilter button{padding:10px 10px}.wlmain{font-size:14px;padding:10px}.wlstar{padding:10px}}
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver34</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
-<div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver35</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<div id="cefrfilter" class="filterbox">
+<span class="cefrtitle">CEFR×品詞で絞り込み</span>
+<label>CEFR <select id="cefrsel">
+<option value="all">全部</option>
+<option value="band1">1級帯（0-(1級)・C2・C1）</option>
+<option value="1kyu">0-(1級)</option>
+<option value="C2">C2</option>
+<option value="C1">C1</option>
+<option value="B2">B2</option>
+<option value="B1">B1</option>
+<option value="A2">A2</option>
+<option value="A1">A1</option>
+</select></label>
+<label>品詞 <select id="possel">
+<option value="all">全部</option>
+<option value="1">名詞</option>
+<option value="verb">動詞（vi.+vt.）</option>
+<option value="2">vi.（自動詞）</option>
+<option value="3">vt.（他動詞）</option>
+<option value="4">形容詞</option>
+<option value="5">副詞</option>
+<option value="other">その他（前・接・代など）</option>
+<option value="phrase">フレーズ・句動詞</option>
+</select></label>
+<button id="f-staronly" onclick="toggleStarOnly()">★だけ</button>
+<span id="cefr-count" class="score"></span>
+<button id="cefr-start" class="startbtn" onclick="enterFilterStudy()">学習スタート</button>
+<button id="cefr-list" onclick="enterFilterList()">一覧</button>
+<button id="cefr-clear" onclick="clearTopFilter()">クリア</button>
+</div>
+<div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="starcount" class="score" style="background:#fef3c7;color:#92400e"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
 <div id="searchres" class="searchres"></div>
@@ -270,12 +317,12 @@ button.blkbtn{height:32px}
 <div id="overview">
 <div style="margin:6px 0"><button class="resetbtn" onclick="showHelp()">使い方</button> <span class="note">個人の学習用です。再配布・転載・販売は禁止します。</span></div>
 <div class="topduo">
-<div class="group"><div class="grouphead"><h2>最重要</h2><span class="gsub">両方・12ブロック・962語</span></div><div class="blkflow"><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span></button><button class="blkbtn" onclick="enterBlockList(1)" title="ブロックNo.1">1</button><button class="blkbtn" onclick="enterBlockList(2)" title="ブロックNo.2">2</button><button class="blkbtn" onclick="enterBlockList(3)" title="ブロックNo.3">3</button><button class="blkbtn" onclick="enterBlockList(4)" title="ブロックNo.4">4</button><button class="blkbtn" onclick="enterBlockList(5)" title="ブロックNo.5">5</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span></button><button class="blkbtn" onclick="enterBlockList(6)" title="ブロックNo.6">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span></button><button class="blkbtn" onclick="enterBlockList(7)" title="ブロックNo.7">1</button><button class="blkbtn" onclick="enterBlockList(8)" title="ブロックNo.8">2</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span></button><button class="blkbtn" onclick="enterBlockList(9)" title="ブロックNo.9">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span></button><button class="blkbtn" onclick="enterBlockList(10)" title="ブロックNo.10">1</button><button class="blkbtn" onclick="enterBlockList(11)" title="ブロックNo.11">2</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span></button><button class="blkbtn" onclick="enterBlockList(12)" title="ブロックNo.12">1</button></div></div>
-<div class="group"><div class="grouphead"><h2>語彙対策</h2><span class="gsub">語彙のみ・21ブロック・1,768語</span></div><div class="blkflow"><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span></button><button class="blkbtn" onclick="enterBlockList(13)" title="ブロックNo.13">1</button><button class="blkbtn" onclick="enterBlockList(14)" title="ブロックNo.14">2</button><button class="blkbtn" onclick="enterBlockList(15)" title="ブロックNo.15">3</button><button class="blkbtn" onclick="enterBlockList(16)" title="ブロックNo.16">4</button><button class="blkbtn" onclick="enterBlockList(17)" title="ブロックNo.17">5</button><button class="blkbtn" onclick="enterBlockList(18)" title="ブロックNo.18">6</button><button class="blkbtn" onclick="enterBlockList(19)" title="ブロックNo.19">7</button><button class="blkbtn" onclick="enterBlockList(20)" title="ブロックNo.20">8</button><button class="blkbtn" onclick="enterBlockList(21)" title="ブロックNo.21">9</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span></button><button class="blkbtn" onclick="enterBlockList(22)" title="ブロックNo.22">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span></button><button class="blkbtn" onclick="enterBlockList(23)" title="ブロックNo.23">1</button><button class="blkbtn" onclick="enterBlockList(24)" title="ブロックNo.24">2</button><button class="blkbtn" onclick="enterBlockList(25)" title="ブロックNo.25">3</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span></button><button class="blkbtn" onclick="enterBlockList(26)" title="ブロックNo.26">1</button><button class="blkbtn" onclick="enterBlockList(27)" title="ブロックNo.27">2</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span></button><button class="blkbtn" onclick="enterBlockList(28)" title="ブロックNo.28">1</button><button class="blkbtn" onclick="enterBlockList(29)" title="ブロックNo.29">2</button><button class="blkbtn" onclick="enterBlockList(30)" title="ブロックNo.30">3</button><button class="blkbtn" onclick="enterBlockList(31)" title="ブロックNo.31">4</button><button class="blkbtn" onclick="enterBlockList(32)" title="ブロックNo.32">5</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span></button><button class="blkbtn" onclick="enterBlockList(33)" title="ブロックNo.33">1</button></div></div>
+<div class="group"><div class="grouphead"><h2>最重要</h2><span class="gsub">両方・12ブロック・962語</span></div><div class="blkflow"><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span></button><button class="blkbtn" onclick="enterBlockList(1)" title="ブロックNo.1">1</button><button class="blkbtn" onclick="enterBlockList(2)" title="ブロックNo.2">2</button><button class="blkbtn" onclick="enterBlockList(3)" title="ブロックNo.3">3</button><button class="blkbtn" onclick="enterBlockList(4)" title="ブロックNo.4">4</button><button class="blkbtn" onclick="enterBlockList(5)" title="ブロックNo.5">5</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span></button><button class="blkbtn" onclick="enterBlockList(6)" title="ブロックNo.6">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span></button><button class="blkbtn" onclick="enterBlockList(7)" title="ブロックNo.7">1</button><button class="blkbtn" onclick="enterBlockList(8)" title="ブロックNo.8">2</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span></button><button class="blkbtn" onclick="enterBlockList(9)" title="ブロックNo.9">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span></button><button class="blkbtn" onclick="enterBlockList(10)" title="ブロックNo.10">1</button><button class="blkbtn" onclick="enterBlockList(11)" title="ブロックNo.11">2</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span></button><button class="blkbtn" onclick="enterBlockList(12)" title="ブロックNo.12">1</button></div></div>
+<div class="group"><div class="grouphead"><h2>語彙対策</h2><span class="gsub">語彙のみ・21ブロック・1,768語</span></div><div class="blkflow"><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span></button><button class="blkbtn" onclick="enterBlockList(13)" title="ブロックNo.13">1</button><button class="blkbtn" onclick="enterBlockList(14)" title="ブロックNo.14">2</button><button class="blkbtn" onclick="enterBlockList(15)" title="ブロックNo.15">3</button><button class="blkbtn" onclick="enterBlockList(16)" title="ブロックNo.16">4</button><button class="blkbtn" onclick="enterBlockList(17)" title="ブロックNo.17">5</button><button class="blkbtn" onclick="enterBlockList(18)" title="ブロックNo.18">6</button><button class="blkbtn" onclick="enterBlockList(19)" title="ブロックNo.19">7</button><button class="blkbtn" onclick="enterBlockList(20)" title="ブロックNo.20">8</button><button class="blkbtn" onclick="enterBlockList(21)" title="ブロックNo.21">9</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span></button><button class="blkbtn" onclick="enterBlockList(22)" title="ブロックNo.22">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span></button><button class="blkbtn" onclick="enterBlockList(23)" title="ブロックNo.23">1</button><button class="blkbtn" onclick="enterBlockList(24)" title="ブロックNo.24">2</button><button class="blkbtn" onclick="enterBlockList(25)" title="ブロックNo.25">3</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span></button><button class="blkbtn" onclick="enterBlockList(26)" title="ブロックNo.26">1</button><button class="blkbtn" onclick="enterBlockList(27)" title="ブロックNo.27">2</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span></button><button class="blkbtn" onclick="enterBlockList(28)" title="ブロックNo.28">1</button><button class="blkbtn" onclick="enterBlockList(29)" title="ブロックNo.29">2</button><button class="blkbtn" onclick="enterBlockList(30)" title="ブロックNo.30">3</button><button class="blkbtn" onclick="enterBlockList(31)" title="ブロックNo.31">4</button><button class="blkbtn" onclick="enterBlockList(32)" title="ブロックNo.32">5</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span></button><button class="blkbtn" onclick="enterBlockList(33)" title="ブロックNo.33">1</button></div></div>
 </div>
-<div class="group"><div class="grouphead"><h2>長文対策</h2><span class="gsub">長文のみ・65ブロック・5,344語</span></div><div class="blkflow"><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(34)" title="ブロックNo.34">1</button><button class="blkbtn" onclick="enterBlockList(35)" title="ブロックNo.35">2</button><button class="blkbtn" onclick="enterBlockList(36)" title="ブロックNo.36">3</button><button class="blkbtn" onclick="enterBlockList(37)" title="ブロックNo.37">4</button><button class="blkbtn" onclick="enterBlockList(38)" title="ブロックNo.38">5</button><button class="blkbtn" onclick="enterBlockList(39)" title="ブロックNo.39">6</button><button class="blkbtn" onclick="enterBlockList(40)" title="ブロックNo.40">7</button><button class="blkbtn" onclick="enterBlockList(41)" title="ブロックNo.41">8</button><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(42)" title="ブロックNo.42">1</button><button class="blkbtn" onclick="enterBlockList(43)" title="ブロックNo.43">2</button><button class="blkbtn" onclick="enterBlockList(44)" title="ブロックNo.44">3</button><button class="blkbtn" onclick="enterBlockList(45)" title="ブロックNo.45">4</button><button class="blkbtn" onclick="enterBlockList(46)" title="ブロックNo.46">5</button><button class="blkbtn" onclick="enterBlockList(47)" title="ブロックNo.47">6</button><button class="blkbtn" onclick="enterBlockList(48)" title="ブロックNo.48">7</button><button class="blkbtn" onclick="enterBlockList(49)" title="ブロックNo.49">8</button><button class="blkbtn" onclick="enterBlockList(50)" title="ブロックNo.50">9</button><button class="blkbtn" onclick="enterBlockList(51)" title="ブロックNo.51">10</button><button class="blkbtn" onclick="enterBlockList(52)" title="ブロックNo.52">11</button><button class="blkbtn" onclick="enterBlockList(53)" title="ブロックNo.53">12</button><button class="blkbtn" onclick="enterBlockList(54)" title="ブロックNo.54">13</button><button class="blkbtn" onclick="enterBlockList(55)" title="ブロックNo.55">14</button><button class="blkbtn" onclick="enterBlockList(56)" title="ブロックNo.56">15</button><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(57)" title="ブロックNo.57">1</button><button class="blkbtn" onclick="enterBlockList(58)" title="ブロックNo.58">2</button><button class="blkbtn" onclick="enterBlockList(59)" title="ブロックNo.59">3</button><button class="blkbtn" onclick="enterBlockList(60)" title="ブロックNo.60">4</button><button class="blkbtn" onclick="enterBlockList(61)" title="ブロックNo.61">5</button><button class="blkbtn" onclick="enterBlockList(62)" title="ブロックNo.62">6</button><button class="blkbtn" onclick="enterBlockList(63)" title="ブロックNo.63">7</button><button class="blkbtn" onclick="enterBlockList(64)" title="ブロックNo.64">8</button><button class="blkbtn" onclick="enterBlockList(65)" title="ブロックNo.65">9</button><button class="blkbtn" onclick="enterBlockList(66)" title="ブロックNo.66">10</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(81)" title="ブロックNo.81">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(82)" title="ブロックNo.82">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(83)" title="ブロックNo.83">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(84)" title="ブロックNo.84">1</button><button class="blkbtn" onclick="enterBlockList(85)" title="ブロックNo.85">2</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(86)" title="ブロックNo.86">1</button><button class="blkbtn" onclick="enterBlockList(87)" title="ブロックNo.87">2</button><button class="blkbtn" onclick="enterBlockList(88)" title="ブロックNo.88">3</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(89)" title="ブロックNo.89">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(90)" title="ブロックNo.90">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(91)" title="ブロックNo.91">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(92)" title="ブロックNo.92">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(67)" title="ブロックNo.67">1</button><button class="blkbtn" onclick="enterBlockList(68)" title="ブロックNo.68">2</button><button class="blkbtn" onclick="enterBlockList(69)" title="ブロックNo.69">3</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(70)" title="ブロックNo.70">1</button><button class="blkbtn" onclick="enterBlockList(71)" title="ブロックNo.71">2</button><button class="blkbtn" onclick="enterBlockList(72)" title="ブロックNo.72">3</button><button class="blkbtn" onclick="enterBlockList(73)" title="ブロックNo.73">4</button><button class="blkbtn" onclick="enterBlockList(74)" title="ブロックNo.74">5</button><button class="blkbtn" onclick="enterBlockList(75)" title="ブロックNo.75">6</button><button class="blkbtn" onclick="enterBlockList(76)" title="ブロックNo.76">7</button><button class="blkbtn" onclick="enterBlockList(77)" title="ブロックNo.77">8</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(78)" title="ブロックNo.78">1</button><button class="blkbtn" onclick="enterBlockList(79)" title="ブロックNo.79">2</button><button class="blkbtn" onclick="enterBlockList(80)" title="ブロックNo.80">3</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(93)" title="ブロックNo.93">1</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(94)" title="ブロックNo.94">1</button><button class="blkbtn" onclick="enterBlockList(95)" title="ブロックNo.95">2</button><button class="blkbtn" onclick="enterBlockList(96)" title="ブロックNo.96">3</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(97)" title="ブロックNo.97">1</button><button class="posbox" style="background:#e2e8f0" onclick="togglePos(this)"><span class="pl">その他</span></button><button class="blkbtn" onclick="enterBlockList(98)" title="ブロックNo.98">1</button></div></div>
-<div class="group"><div class="grouphead"><h2>補強用</h2><span class="gsub">なし・82ブロック・7,095語</span></div><div class="blkflow"><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(99)" title="ブロックNo.99">1</button><button class="blkbtn" onclick="enterBlockList(100)" title="ブロックNo.100">2</button><button class="blkbtn" onclick="enterBlockList(101)" title="ブロックNo.101">3</button><button class="blkbtn" onclick="enterBlockList(102)" title="ブロックNo.102">4</button><button class="blkbtn" onclick="enterBlockList(103)" title="ブロックNo.103">5</button><button class="blkbtn" onclick="enterBlockList(104)" title="ブロックNo.104">6</button><button class="blkbtn" onclick="enterBlockList(105)" title="ブロックNo.105">7</button><button class="blkbtn" onclick="enterBlockList(106)" title="ブロックNo.106">8</button><button class="blkbtn" onclick="enterBlockList(107)" title="ブロックNo.107">9</button><button class="blkbtn" onclick="enterBlockList(108)" title="ブロックNo.108">10</button><button class="blkbtn" onclick="enterBlockList(109)" title="ブロックNo.109">11</button><button class="blkbtn" onclick="enterBlockList(110)" title="ブロックNo.110">12</button><button class="blkbtn" onclick="enterBlockList(111)" title="ブロックNo.111">13</button><button class="blkbtn" onclick="enterBlockList(112)" title="ブロックNo.112">14</button><button class="blkbtn" onclick="enterBlockList(113)" title="ブロックNo.113">15</button><button class="blkbtn" onclick="enterBlockList(114)" title="ブロックNo.114">16</button><button class="blkbtn" onclick="enterBlockList(115)" title="ブロックNo.115">17</button><button class="blkbtn" onclick="enterBlockList(116)" title="ブロックNo.116">18</button><button class="blkbtn" onclick="enterBlockList(117)" title="ブロックNo.117">19</button><button class="blkbtn" onclick="enterBlockList(118)" title="ブロックNo.118">20</button><button class="blkbtn" onclick="enterBlockList(119)" title="ブロックNo.119">21</button><button class="blkbtn" onclick="enterBlockList(120)" title="ブロックNo.120">22</button><button class="blkbtn" onclick="enterBlockList(121)" title="ブロックNo.121">23</button><button class="blkbtn" onclick="enterBlockList(122)" title="ブロックNo.122">24</button><button class="blkbtn" onclick="enterBlockList(123)" title="ブロックNo.123">25</button><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(124)" title="ブロックNo.124">1</button><button class="blkbtn" onclick="enterBlockList(125)" title="ブロックNo.125">2</button><button class="blkbtn" onclick="enterBlockList(126)" title="ブロックNo.126">3</button><button class="blkbtn" onclick="enterBlockList(127)" title="ブロックNo.127">4</button><button class="blkbtn" onclick="enterBlockList(128)" title="ブロックNo.128">5</button><button class="blkbtn" onclick="enterBlockList(129)" title="ブロックNo.129">6</button><button class="blkbtn" onclick="enterBlockList(130)" title="ブロックNo.130">7</button><button class="blkbtn" onclick="enterBlockList(131)" title="ブロックNo.131">8</button><button class="blkbtn" onclick="enterBlockList(132)" title="ブロックNo.132">9</button><button class="blkbtn" onclick="enterBlockList(133)" title="ブロックNo.133">10</button><button class="blkbtn" onclick="enterBlockList(134)" title="ブロックNo.134">11</button><button class="posbox" style="background:#dbeafe" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(135)" title="ブロックNo.135">1</button><button class="blkbtn" onclick="enterBlockList(136)" title="ブロックNo.136">2</button><button class="blkbtn" onclick="enterBlockList(137)" title="ブロックNo.137">3</button><button class="blkbtn" onclick="enterBlockList(138)" title="ブロックNo.138">4</button><button class="blkbtn" onclick="enterBlockList(139)" title="ブロックNo.139">5</button><button class="blkbtn" onclick="enterBlockList(140)" title="ブロックNo.140">6</button><button class="blkbtn" onclick="enterBlockList(141)" title="ブロックNo.141">7</button><button class="blkbtn" onclick="enterBlockList(142)" title="ブロックNo.142">8</button><button class="blkbtn" onclick="enterBlockList(143)" title="ブロックNo.143">9</button><button class="blkbtn" onclick="enterBlockList(144)" title="ブロックNo.144">10</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(165)" title="ブロックNo.165">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(166)" title="ブロックNo.166">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(167)" title="ブロックNo.167">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(168)" title="ブロックNo.168">1</button><button class="blkbtn" onclick="enterBlockList(169)" title="ブロックNo.169">2</button><button class="blkbtn" onclick="enterBlockList(170)" title="ブロックNo.170">3</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(171)" title="ブロックNo.171">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(172)" title="ブロックNo.172">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(173)" title="ブロックNo.173">1</button><button class="blkbtn" onclick="enterBlockList(174)" title="ブロックNo.174">2</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(175)" title="ブロックNo.175">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(176)" title="ブロックNo.176">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(145)" title="ブロックNo.145">1</button><button class="blkbtn" onclick="enterBlockList(146)" title="ブロックNo.146">2</button><button class="blkbtn" onclick="enterBlockList(147)" title="ブロックNo.147">3</button><button class="blkbtn" onclick="enterBlockList(148)" title="ブロックNo.148">4</button><button class="blkbtn" onclick="enterBlockList(149)" title="ブロックNo.149">5</button><button class="blkbtn" onclick="enterBlockList(150)" title="ブロックNo.150">6</button><button class="blkbtn" onclick="enterBlockList(151)" title="ブロックNo.151">7</button><button class="blkbtn" onclick="enterBlockList(152)" title="ブロックNo.152">8</button><button class="blkbtn" onclick="enterBlockList(153)" title="ブロックNo.153">9</button><button class="blkbtn" onclick="enterBlockList(154)" title="ブロックNo.154">10</button><button class="blkbtn" onclick="enterBlockList(155)" title="ブロックNo.155">11</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(156)" title="ブロックNo.156">1</button><button class="blkbtn" onclick="enterBlockList(157)" title="ブロックNo.157">2</button><button class="blkbtn" onclick="enterBlockList(158)" title="ブロックNo.158">3</button><button class="blkbtn" onclick="enterBlockList(159)" title="ブロックNo.159">4</button><button class="blkbtn" onclick="enterBlockList(160)" title="ブロックNo.160">5</button><button class="blkbtn" onclick="enterBlockList(161)" title="ブロックNo.161">6</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(162)" title="ブロックNo.162">1</button><button class="blkbtn" onclick="enterBlockList(163)" title="ブロックNo.163">2</button><button class="blkbtn" onclick="enterBlockList(164)" title="ブロックNo.164">3</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(177)" title="ブロックNo.177">1</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(178)" title="ブロックNo.178">1</button><button class="posbox" style="background:#ede9fe" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(179)" title="ブロックNo.179">1</button><button class="posbox" style="background:#e2e8f0" onclick="togglePos(this)"><span class="pl">その他</span></button><button class="blkbtn" onclick="enterBlockList(180)" title="ブロックNo.180">1</button></div></div>
-<div class="group"><div class="grouphead"><h2>句動詞・フレーズ</h2><span class="gsub">フレーズ・23ブロック・2,042語</span></div><div class="blkflow"><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">句動詞</span></button><button class="blkbtn" onclick="enterBlockList(181)" title="ブロックNo.181">1</button><button class="blkbtn" onclick="enterBlockList(182)" title="ブロックNo.182">2</button><button class="blkbtn" onclick="enterBlockList(183)" title="ブロックNo.183">3</button><button class="blkbtn" onclick="enterBlockList(184)" title="ブロックNo.184">4</button><button class="blkbtn" onclick="enterBlockList(185)" title="ブロックNo.185">5</button><button class="blkbtn" onclick="enterBlockList(186)" title="ブロックNo.186">6</button><button class="blkbtn" onclick="enterBlockList(187)" title="ブロックNo.187">7</button><button class="blkbtn" onclick="enterBlockList(188)" title="ブロックNo.188">8</button><button class="blkbtn" onclick="enterBlockList(189)" title="ブロックNo.189">9</button><button class="blkbtn" onclick="enterBlockList(190)" title="ブロックNo.190">10</button><button class="blkbtn" onclick="enterBlockList(191)" title="ブロックNo.191">11</button><button class="blkbtn" onclick="enterBlockList(192)" title="ブロックNo.192">12</button><button class="blkbtn" onclick="enterBlockList(193)" title="ブロックNo.193">13</button><button class="blkbtn" onclick="enterBlockList(194)" title="ブロックNo.194">14</button><button class="blkbtn" onclick="enterBlockList(195)" title="ブロックNo.195">15</button><button class="blkbtn" onclick="enterBlockList(196)" title="ブロックNo.196">16</button><button class="posbox" style="background:#e0e7ff" onclick="togglePos(this)"><span class="pl">前置詞句</span></button><button class="blkbtn" onclick="enterBlockList(197)" title="ブロックNo.197">1</button><button class="posbox" style="background:#fef3c7" onclick="togglePos(this)"><span class="pl">フレーズ</span></button><button class="blkbtn" onclick="enterBlockList(198)" title="ブロックNo.198">1</button><button class="posbox" style="background:#d1fae5" onclick="togglePos(this)"><span class="pl">名詞句</span></button><button class="blkbtn" onclick="enterBlockList(199)" title="ブロックNo.199">1</button><button class="posbox" style="background:#ffe4e6" onclick="togglePos(this)"><span class="pl">複合名詞</span></button><button class="blkbtn" onclick="enterBlockList(200)" title="ブロックNo.200">1</button><button class="blkbtn" onclick="enterBlockList(201)" title="ブロックNo.201">2</button><button class="posbox" style="background:#f3e8ff" onclick="togglePos(this)"><span class="pl long">ハイフン形容詞</span></button><button class="blkbtn" onclick="enterBlockList(202)" title="ブロックNo.202">1</button><button class="blkbtn" onclick="enterBlockList(203)" title="ブロックNo.203">2</button></div></div>
+<div class="group"><div class="grouphead"><h2>長文対策</h2><span class="gsub">長文のみ・65ブロック・5,344語</span></div><div class="blkflow"><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(34)" title="ブロックNo.34">1</button><button class="blkbtn" onclick="enterBlockList(35)" title="ブロックNo.35">2</button><button class="blkbtn" onclick="enterBlockList(36)" title="ブロックNo.36">3</button><button class="blkbtn" onclick="enterBlockList(37)" title="ブロックNo.37">4</button><button class="blkbtn" onclick="enterBlockList(38)" title="ブロックNo.38">5</button><button class="blkbtn" onclick="enterBlockList(39)" title="ブロックNo.39">6</button><button class="blkbtn" onclick="enterBlockList(40)" title="ブロックNo.40">7</button><button class="blkbtn" onclick="enterBlockList(41)" title="ブロックNo.41">8</button><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(42)" title="ブロックNo.42">1</button><button class="blkbtn" onclick="enterBlockList(43)" title="ブロックNo.43">2</button><button class="blkbtn" onclick="enterBlockList(44)" title="ブロックNo.44">3</button><button class="blkbtn" onclick="enterBlockList(45)" title="ブロックNo.45">4</button><button class="blkbtn" onclick="enterBlockList(46)" title="ブロックNo.46">5</button><button class="blkbtn" onclick="enterBlockList(47)" title="ブロックNo.47">6</button><button class="blkbtn" onclick="enterBlockList(48)" title="ブロックNo.48">7</button><button class="blkbtn" onclick="enterBlockList(49)" title="ブロックNo.49">8</button><button class="blkbtn" onclick="enterBlockList(50)" title="ブロックNo.50">9</button><button class="blkbtn" onclick="enterBlockList(51)" title="ブロックNo.51">10</button><button class="blkbtn" onclick="enterBlockList(52)" title="ブロックNo.52">11</button><button class="blkbtn" onclick="enterBlockList(53)" title="ブロックNo.53">12</button><button class="blkbtn" onclick="enterBlockList(54)" title="ブロックNo.54">13</button><button class="blkbtn" onclick="enterBlockList(55)" title="ブロックNo.55">14</button><button class="blkbtn" onclick="enterBlockList(56)" title="ブロックNo.56">15</button><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(57)" title="ブロックNo.57">1</button><button class="blkbtn" onclick="enterBlockList(58)" title="ブロックNo.58">2</button><button class="blkbtn" onclick="enterBlockList(59)" title="ブロックNo.59">3</button><button class="blkbtn" onclick="enterBlockList(60)" title="ブロックNo.60">4</button><button class="blkbtn" onclick="enterBlockList(61)" title="ブロックNo.61">5</button><button class="blkbtn" onclick="enterBlockList(62)" title="ブロックNo.62">6</button><button class="blkbtn" onclick="enterBlockList(63)" title="ブロックNo.63">7</button><button class="blkbtn" onclick="enterBlockList(64)" title="ブロックNo.64">8</button><button class="blkbtn" onclick="enterBlockList(65)" title="ブロックNo.65">9</button><button class="blkbtn" onclick="enterBlockList(66)" title="ブロックNo.66">10</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(81)" title="ブロックNo.81">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(82)" title="ブロックNo.82">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(83)" title="ブロックNo.83">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(84)" title="ブロックNo.84">1</button><button class="blkbtn" onclick="enterBlockList(85)" title="ブロックNo.85">2</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(86)" title="ブロックNo.86">1</button><button class="blkbtn" onclick="enterBlockList(87)" title="ブロックNo.87">2</button><button class="blkbtn" onclick="enterBlockList(88)" title="ブロックNo.88">3</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(89)" title="ブロックNo.89">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(90)" title="ブロックNo.90">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(91)" title="ブロックNo.91">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(92)" title="ブロックNo.92">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(67)" title="ブロックNo.67">1</button><button class="blkbtn" onclick="enterBlockList(68)" title="ブロックNo.68">2</button><button class="blkbtn" onclick="enterBlockList(69)" title="ブロックNo.69">3</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(70)" title="ブロックNo.70">1</button><button class="blkbtn" onclick="enterBlockList(71)" title="ブロックNo.71">2</button><button class="blkbtn" onclick="enterBlockList(72)" title="ブロックNo.72">3</button><button class="blkbtn" onclick="enterBlockList(73)" title="ブロックNo.73">4</button><button class="blkbtn" onclick="enterBlockList(74)" title="ブロックNo.74">5</button><button class="blkbtn" onclick="enterBlockList(75)" title="ブロックNo.75">6</button><button class="blkbtn" onclick="enterBlockList(76)" title="ブロックNo.76">7</button><button class="blkbtn" onclick="enterBlockList(77)" title="ブロックNo.77">8</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(78)" title="ブロックNo.78">1</button><button class="blkbtn" onclick="enterBlockList(79)" title="ブロックNo.79">2</button><button class="blkbtn" onclick="enterBlockList(80)" title="ブロックNo.80">3</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(93)" title="ブロックNo.93">1</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(94)" title="ブロックNo.94">1</button><button class="blkbtn" onclick="enterBlockList(95)" title="ブロックNo.95">2</button><button class="blkbtn" onclick="enterBlockList(96)" title="ブロックNo.96">3</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(97)" title="ブロックNo.97">1</button><button class="posbox" style="background:#dcebe0" onclick="togglePos(this)"><span class="pl">その他</span></button><button class="blkbtn" onclick="enterBlockList(98)" title="ブロックNo.98">1</button></div></div>
+<div class="group"><div class="grouphead"><h2>補強用</h2><span class="gsub">なし・82ブロック・7,095語</span></div><div class="blkflow"><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(99)" title="ブロックNo.99">1</button><button class="blkbtn" onclick="enterBlockList(100)" title="ブロックNo.100">2</button><button class="blkbtn" onclick="enterBlockList(101)" title="ブロックNo.101">3</button><button class="blkbtn" onclick="enterBlockList(102)" title="ブロックNo.102">4</button><button class="blkbtn" onclick="enterBlockList(103)" title="ブロックNo.103">5</button><button class="blkbtn" onclick="enterBlockList(104)" title="ブロックNo.104">6</button><button class="blkbtn" onclick="enterBlockList(105)" title="ブロックNo.105">7</button><button class="blkbtn" onclick="enterBlockList(106)" title="ブロックNo.106">8</button><button class="blkbtn" onclick="enterBlockList(107)" title="ブロックNo.107">9</button><button class="blkbtn" onclick="enterBlockList(108)" title="ブロックNo.108">10</button><button class="blkbtn" onclick="enterBlockList(109)" title="ブロックNo.109">11</button><button class="blkbtn" onclick="enterBlockList(110)" title="ブロックNo.110">12</button><button class="blkbtn" onclick="enterBlockList(111)" title="ブロックNo.111">13</button><button class="blkbtn" onclick="enterBlockList(112)" title="ブロックNo.112">14</button><button class="blkbtn" onclick="enterBlockList(113)" title="ブロックNo.113">15</button><button class="blkbtn" onclick="enterBlockList(114)" title="ブロックNo.114">16</button><button class="blkbtn" onclick="enterBlockList(115)" title="ブロックNo.115">17</button><button class="blkbtn" onclick="enterBlockList(116)" title="ブロックNo.116">18</button><button class="blkbtn" onclick="enterBlockList(117)" title="ブロックNo.117">19</button><button class="blkbtn" onclick="enterBlockList(118)" title="ブロックNo.118">20</button><button class="blkbtn" onclick="enterBlockList(119)" title="ブロックNo.119">21</button><button class="blkbtn" onclick="enterBlockList(120)" title="ブロックNo.120">22</button><button class="blkbtn" onclick="enterBlockList(121)" title="ブロックNo.121">23</button><button class="blkbtn" onclick="enterBlockList(122)" title="ブロックNo.122">24</button><button class="blkbtn" onclick="enterBlockList(123)" title="ブロックNo.123">25</button><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(124)" title="ブロックNo.124">1</button><button class="blkbtn" onclick="enterBlockList(125)" title="ブロックNo.125">2</button><button class="blkbtn" onclick="enterBlockList(126)" title="ブロックNo.126">3</button><button class="blkbtn" onclick="enterBlockList(127)" title="ブロックNo.127">4</button><button class="blkbtn" onclick="enterBlockList(128)" title="ブロックNo.128">5</button><button class="blkbtn" onclick="enterBlockList(129)" title="ブロックNo.129">6</button><button class="blkbtn" onclick="enterBlockList(130)" title="ブロックNo.130">7</button><button class="blkbtn" onclick="enterBlockList(131)" title="ブロックNo.131">8</button><button class="blkbtn" onclick="enterBlockList(132)" title="ブロックNo.132">9</button><button class="blkbtn" onclick="enterBlockList(133)" title="ブロックNo.133">10</button><button class="blkbtn" onclick="enterBlockList(134)" title="ブロックNo.134">11</button><button class="posbox" style="background:#bbf7d0" onclick="togglePos(this)"><span class="pl">名</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(135)" title="ブロックNo.135">1</button><button class="blkbtn" onclick="enterBlockList(136)" title="ブロックNo.136">2</button><button class="blkbtn" onclick="enterBlockList(137)" title="ブロックNo.137">3</button><button class="blkbtn" onclick="enterBlockList(138)" title="ブロックNo.138">4</button><button class="blkbtn" onclick="enterBlockList(139)" title="ブロックNo.139">5</button><button class="blkbtn" onclick="enterBlockList(140)" title="ブロックNo.140">6</button><button class="blkbtn" onclick="enterBlockList(141)" title="ブロックNo.141">7</button><button class="blkbtn" onclick="enterBlockList(142)" title="ブロックNo.142">8</button><button class="blkbtn" onclick="enterBlockList(143)" title="ブロックNo.143">9</button><button class="blkbtn" onclick="enterBlockList(144)" title="ブロックNo.144">10</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(165)" title="ブロックNo.165">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(166)" title="ブロックNo.166">1</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl long">vi.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(167)" title="ブロックNo.167">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(168)" title="ブロックNo.168">1</button><button class="blkbtn" onclick="enterBlockList(169)" title="ブロックNo.169">2</button><button class="blkbtn" onclick="enterBlockList(170)" title="ブロックNo.170">3</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(171)" title="ブロックNo.171">1</button><button class="posbox" style="background:#fef9c3" onclick="togglePos(this)"><span class="pl long">vt.のみ</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(172)" title="ブロックNo.172">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(173)" title="ブロックNo.173">1</button><button class="blkbtn" onclick="enterBlockList(174)" title="ブロックNo.174">2</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(175)" title="ブロックNo.175">1</button><button class="posbox" style="background:#ffedd5" onclick="togglePos(this)"><span class="pl long">vi.+vt.</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(176)" title="ブロックNo.176">1</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(145)" title="ブロックNo.145">1</button><button class="blkbtn" onclick="enterBlockList(146)" title="ブロックNo.146">2</button><button class="blkbtn" onclick="enterBlockList(147)" title="ブロックNo.147">3</button><button class="blkbtn" onclick="enterBlockList(148)" title="ブロックNo.148">4</button><button class="blkbtn" onclick="enterBlockList(149)" title="ブロックNo.149">5</button><button class="blkbtn" onclick="enterBlockList(150)" title="ブロックNo.150">6</button><button class="blkbtn" onclick="enterBlockList(151)" title="ブロックNo.151">7</button><button class="blkbtn" onclick="enterBlockList(152)" title="ブロックNo.152">8</button><button class="blkbtn" onclick="enterBlockList(153)" title="ブロックNo.153">9</button><button class="blkbtn" onclick="enterBlockList(154)" title="ブロックNo.154">10</button><button class="blkbtn" onclick="enterBlockList(155)" title="ブロックNo.155">11</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(156)" title="ブロックNo.156">1</button><button class="blkbtn" onclick="enterBlockList(157)" title="ブロックNo.157">2</button><button class="blkbtn" onclick="enterBlockList(158)" title="ブロックNo.158">3</button><button class="blkbtn" onclick="enterBlockList(159)" title="ブロックNo.159">4</button><button class="blkbtn" onclick="enterBlockList(160)" title="ブロックNo.160">5</button><button class="blkbtn" onclick="enterBlockList(161)" title="ブロックNo.161">6</button><button class="posbox" style="background:#fce7f3" onclick="togglePos(this)"><span class="pl">形</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(162)" title="ブロックNo.162">1</button><button class="blkbtn" onclick="enterBlockList(163)" title="ブロックNo.163">2</button><button class="blkbtn" onclick="enterBlockList(164)" title="ブロックNo.164">3</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">Ⅰ級</span></button><button class="blkbtn" onclick="enterBlockList(177)" title="ブロックNo.177">1</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">準Ⅰ</span></button><button class="blkbtn" onclick="enterBlockList(178)" title="ブロックNo.178">1</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">副</span><span class="lv">以下</span></button><button class="blkbtn" onclick="enterBlockList(179)" title="ブロックNo.179">1</button><button class="posbox" style="background:#dcebe0" onclick="togglePos(this)"><span class="pl">その他</span></button><button class="blkbtn" onclick="enterBlockList(180)" title="ブロックNo.180">1</button></div></div>
+<div class="group"><div class="grouphead"><h2>句動詞・フレーズ</h2><span class="gsub">フレーズ・23ブロック・2,042語</span></div><div class="blkflow"><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl">句動詞</span></button><button class="blkbtn" onclick="enterBlockList(181)" title="ブロックNo.181">1</button><button class="blkbtn" onclick="enterBlockList(182)" title="ブロックNo.182">2</button><button class="blkbtn" onclick="enterBlockList(183)" title="ブロックNo.183">3</button><button class="blkbtn" onclick="enterBlockList(184)" title="ブロックNo.184">4</button><button class="blkbtn" onclick="enterBlockList(185)" title="ブロックNo.185">5</button><button class="blkbtn" onclick="enterBlockList(186)" title="ブロックNo.186">6</button><button class="blkbtn" onclick="enterBlockList(187)" title="ブロックNo.187">7</button><button class="blkbtn" onclick="enterBlockList(188)" title="ブロックNo.188">8</button><button class="blkbtn" onclick="enterBlockList(189)" title="ブロックNo.189">9</button><button class="blkbtn" onclick="enterBlockList(190)" title="ブロックNo.190">10</button><button class="blkbtn" onclick="enterBlockList(191)" title="ブロックNo.191">11</button><button class="blkbtn" onclick="enterBlockList(192)" title="ブロックNo.192">12</button><button class="blkbtn" onclick="enterBlockList(193)" title="ブロックNo.193">13</button><button class="blkbtn" onclick="enterBlockList(194)" title="ブロックNo.194">14</button><button class="blkbtn" onclick="enterBlockList(195)" title="ブロックNo.195">15</button><button class="blkbtn" onclick="enterBlockList(196)" title="ブロックNo.196">16</button><button class="posbox" style="background:#dcfce7" onclick="togglePos(this)"><span class="pl">前置詞句</span></button><button class="blkbtn" onclick="enterBlockList(197)" title="ブロックNo.197">1</button><button class="posbox" style="background:#fef3c7" onclick="togglePos(this)"><span class="pl">フレーズ</span></button><button class="blkbtn" onclick="enterBlockList(198)" title="ブロックNo.198">1</button><button class="posbox" style="background:#d1fae5" onclick="togglePos(this)"><span class="pl">名詞句</span></button><button class="blkbtn" onclick="enterBlockList(199)" title="ブロックNo.199">1</button><button class="posbox" style="background:#ffe4e6" onclick="togglePos(this)"><span class="pl">複合名詞</span></button><button class="blkbtn" onclick="enterBlockList(200)" title="ブロックNo.200">1</button><button class="blkbtn" onclick="enterBlockList(201)" title="ブロックNo.201">2</button><button class="posbox" style="background:#ccfbf1" onclick="togglePos(this)"><span class="pl long">ハイフン形容詞</span></button><button class="blkbtn" onclick="enterBlockList(202)" title="ブロックNo.202">1</button><button class="blkbtn" onclick="enterBlockList(203)" title="ブロックNo.203">2</button></div></div>
 <div id="customgroup"></div>
 </div>
 <div id="wordlist" style="display:none"></div>
@@ -336,7 +383,7 @@ button.blkbtn{height:32px}
 <button id="helpback" onclick="showMain()">← 戻る</button>
 <h2>使い方</h2>
 <h3>このアプリについて</h3>
-<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★ 優先」のバッジは、リストで優先とされている語についています。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
+<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★ 優先」は、リストで優先とされている語についています。★は自分で付けたり外したりできます（下の「★ 優先」参照）。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
 <h3>ブロックの見方</h3>
 <ul>
 <li>単語は、出題パターンと品詞・レベルで分けた 180ブロックに分かれています。1ブロックは最大100語です。</li>
@@ -365,8 +412,13 @@ button.blkbtn{height:32px}
 <li>3：頭文字モードで「＋1字」と同じく1文字表示します。</li>
 <li>4：頭文字モードで「全部表示」と同じく全部表示します。</li>
 <li>5：4択クイズ・スペリングのときにだけ、✕間違えたの回数を1増やします。単語・頭文字モードでは使えません（覚えてない [2] を使ってください）。</li>
+<li>6：★ 優先を付けたり外したりします。</li>
 <li>0：しばらく出さない（3日間出てこないようにします）。</li>
 </ul>
+<h3>CEFR×品詞で絞り込み（TOP画面）</h3>
+<p>タイトルの下でCEFRと品詞を選ぶと、あう語の数が表示されます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
+<h3>★ 優先</h3>
+<p>単語・頭文字モードの「★ 優先 [6]」ボタン、カードの「★ 優先／☆ 優先」バッジ、一覧の右の★／☆で、★を付けたり外したりできます。最初はリストの★がついていて、付け外しはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★の数が表示されます。</p>
 <h3>絞り込み（勉強画面）</h3>
 <ul>
 <li>間違え：間違えた回数が1回以上／3回以上／5回以上のものだけを表示します。</li>
@@ -380,7 +432,7 @@ button.blkbtn{height:32px}
 <li>4つのモードで共通です。単語モードでつけた印は、頭文字モード・4択クイズ・スペリングでも同じ印として表示されます。ボタンは単語モードと頭文字モードにありますが、「1」「2」キーならどのモードでもつけられます。スペリングで正解すると自動で「覚えた」がつきます。</li>
 <li>覚えたにしたものは、ブロックを1周するまで勉強では出てきません。1周したらまた出てきます。単語一覧にはずっと表示されます。</li>
 <li>印はブラウザに保存されます。SMARTは自分だけの保存場所を使うので、最初は空の状態から始まります。</li>
-<li>「★ 優先」のバッジはリストのデータによるもので、「覚えた」「覚えてない」は自分の印です。別のものです。</li>
+<li>「★ 優先」は最初はリストのデータによるもので、自分で付け外しできます。「覚えた」「覚えてない」とは別のものです。</li>
 </ul>
 <h3>復習タイム</h3>
 <ul>
@@ -404,7 +456,7 @@ button.blkbtn{height:32px}
 <h3>ピル（覚えてない n語／✓ 覚えた n語／✕ n語）</h3>
 <p>「覚えてない n語」は覚えてないにした単語・フレーズの数、「✓ 覚えた n語」は覚えたにした単語・フレーズの数、「✕ n語」は間違えた回数が1回以上ある単語・フレーズの数です。タイトルの横の「今日 n回」は、今日見たカードの数です。違うカードが表示されるたびに1増えます。日付が変わると0に戻ります。</p>
 <h3>バックアップ</h3>
-<p>「バックアップ保存」で、覚えてない・覚えた・間違えた回数・復習待ち・出さない設定をJSONファイルに書き出せます。「バックアップ読込」で、そのファイルを読み込んで置き換えられます。形式がちがうファイルは読み込めません（何も変わりません）。</p>
+<p>「バックアップ保存」で、覚えてない・覚えた・間違えた回数・★の付け外し・復習待ち・出さない設定・追加した単語をJSONファイルに書き出せます。「バックアップ読込」で、そのファイルを読み込んで置き換えられます。形式がちがうファイルは読み込めません（何も変わりません）。</p>
 <h3>データの保存について</h3>
 <p>覚えてない・覚えたの印と間違えた回数はブラウザに保存されます。SMARTは自分だけの保存場所を使うので、最初は空の状態から始まります。ブラウザや端末が違うと引き継がれません。ブラウザのデータを消すと消えてしまいます。勉強画面の下の「ブラウザのデータをリセット」ボタンからも消せます（押すと確認が出ます）。</p>
 <h3>利用条件</h3>
@@ -468,6 +520,8 @@ try { const mf = JSON.parse(localStorage.getItem(FLAG_MIRROR_KEY) || "{}"); if(m
 }
 let currentBlock = 1, view = "overview", returnView = "overview";
 let flagOnly = false, shuffle = false;
+let cefrSel = "all", posSel = "all", starOnly = false;
+let studySource = "block", listSource = "block";
 let missMin = 0;
 let list = [], idx = 0, mode = "learn";
 let helpOpen = false;
@@ -489,6 +543,20 @@ try { const ml = JSON.parse(localStorage.getItem(LEARNED_MIRROR_KEY) || "{}"); i
 }
 function saveLearned(){ try { const t = JSON.stringify(learned); localStorage.setItem(LEARNED_KEY, t); localStorage.setItem(LEARNED_MIRROR_KEY, t);} catch(e){}}
 function learnedCount(){ return Object.keys(learned).filter(k => learned[k] && CUR_KEYS.has(k)).length;}
+const STAR_KEY = "eiken1smart_star_v1";
+const STAR_MIRROR_KEY = "eiken1smart_star_mirror_v1";
+let starOverrides = {};
+try { starOverrides = JSON.parse(localStorage.getItem(STAR_KEY) || "{}") || {};} catch(e) { starOverrides = {};}
+if(!Object.keys(starOverrides).length){
+try { const ms = JSON.parse(localStorage.getItem(STAR_MIRROR_KEY) || "{}"); if(ms && typeof ms === "object" && Object.keys(ms).length) starOverrides = ms;} catch(e){}
+}
+function saveStar(){ try { const t = JSON.stringify(starOverrides); localStorage.setItem(STAR_KEY, t); localStorage.setItem(STAR_MIRROR_KEY, t);} catch(e){}}
+function isStarred(e){ const k = fkey(e); return Object.prototype.hasOwnProperty.call(starOverrides, k)? !!starOverrides[k]: !!e.star;}
+function starCount(){ return DATA.filter(isStarred).length;}
+function setStar(e, on){ const k = fkey(e); if(on === !!e.star) delete starOverrides[k]; else starOverrides[k] = on; saveStar();}
+function toggleStarEntry(e){ setStar(e, !isStarred(e));}
+function toggleStarCurrent(){ const e = cur(); if(!e) return; toggleStarEntry(e); updateTopFilterCount(); render();}
+function toggleStarInList(di){ toggleStarEntry(DATA[di]); updateTopFilterCount(); renderWordList();}
 const MISS_KEY = "eiken1smart_miss_v1";
 let miss = {};
 try { miss = JSON.parse(localStorage.getItem(MISS_KEY) || "{}") || {};} catch(e) { miss = {};}
@@ -502,6 +570,7 @@ return changed;
 if (pruneStore(flags)) saveFlags();
 if (pruneStore(miss)) saveMiss();
 if (pruneStore(learned)) saveLearned();
+if (pruneStore(starOverrides)) saveStar();
 const REVIEW_KEY = "eiken1smart_reviewq_v1";
 let reviewq = [];
 try { const q = JSON.parse(localStorage.getItem(REVIEW_KEY) || "[]"); if(Array.isArray(q)) reviewq = q;} catch(e) { reviewq = [];}
@@ -583,6 +652,14 @@ document.getElementById("studyview").style.display = v==="study"? "": "none";
 document.getElementById("helpview").style.display = v==="help"? "": "none";
 document.getElementById("customview").style.display = v==="custom"? "": "none";
 helpOpen = (v==="help");
+document.getElementById("cefrfilter").style.display = v==="overview"? "": "none";
+if(v==="overview"){
+document.getElementById("flagcount").textContent = "覚えてない " + flagCount() + "語";
+document.getElementById("learnedcount").textContent = "✓ 覚えた " + learnedCount() + "語";
+document.getElementById("misscount").textContent = "✕ " + missCountAll() + "語";
+document.getElementById("starcount").textContent = "★ " + starCount().toLocaleString() + "語";
+updateTopFilterCount();
+}
 // ヘッダー（今日＊回の右）のボタンは画面ごとに表示：
 // 一覧 / TOP画面へ は学習モードのときだけ、単語一覧の TOP画面へ は
 // 単語一覧のときだけ。その他の画面では3つとも隠す。
@@ -614,9 +691,70 @@ if(a.w < b.w) return -1;
 if(a.w > b.w) return 1;
 return a.no - b.no;
 }
-function sortedBlockWords(lf, lm){
-const ws = DATA.filter(e => e.blk===currentBlock);
-if(listSort==="alpha") return ws.slice().sort(cmpWord);
+// --- TOP画面のCEFR×品詞絞り込み ---
+function cefrMatch(e){
+if(cefrSel === "all") return true;
+if(!e.level) return false;
+if(cefrSel === "band1") return e.level.indexOf("0-") === 0;
+if(cefrSel === "1kyu") return e.level === "0-(1級)";
+return e.level.split("-")[1] === cefrSel;
+}
+function posMatch(e){
+if(posSel === "all") return true;
+if(posSel === "phrase") return e.cat !== "word" && e.cat !== "custom" || (e.cat === "custom" && (e.pos === "句動詞" || e.pos === "フレーズ"));
+if(e.cat !== "word" && e.cat !== "custom") return false;
+const code = e.cat === "custom"? ({"名":"1","vi.":"2","vt.":"3","形":"4","副":"5"}[e.pos] || ""): String(e.pos || "");
+if(posSel === "verb") return code.indexOf("2") >= 0 || code.indexOf("3") >= 0;
+if(posSel === "other") return /[67890]/.test(code);
+return code.indexOf(posSel) >= 0;
+}
+function matchesTopFilter(e){ return cefrMatch(e) && posMatch(e) && (!starOnly || isStarred(e));}
+function topFilterEntries(){ return DATA.filter(matchesTopFilter).sort(cmpWord);}
+function topFilterLabel(){
+const c = {"all":"CEFR全部","band1":"1級帯","1kyu":"0-(1級)","C2":"C2","C1":"C1","B2":"B2","B1":"B1","A2":"A2","A1":"A1"}[cefrSel];
+const p = {"all":"品詞全部","1":"名詞","verb":"動詞","2":"vi.","3":"vt.","4":"形容詞","5":"副詞","other":"その他","phrase":"フレーズ・句動詞"}[posSel];
+return c + "・" + p + (starOnly? "・★だけ": "");
+}
+function updateTopFilterCount(){
+const n = topFilterEntries().length;
+const el = document.getElementById("cefr-count");
+if(el) el.textContent = n.toLocaleString() + "語";
+const st = document.getElementById("cefr-start"), li = document.getElementById("cefr-list");
+if(st) st.disabled = n === 0;
+if(li) li.disabled = n === 0;
+const sb = document.getElementById("f-staronly");
+if(sb) sb.className = starOnly? "on": "";
+const sc = document.getElementById("starcount");
+if(sc) sc.textContent = "★ " + starCount().toLocaleString() + "語";
+}
+function onTopFilterChange(){
+cefrSel = document.getElementById("cefrsel").value;
+posSel = document.getElementById("possel").value;
+updateTopFilterCount();
+}
+function toggleStarOnly(){ starOnly = !starOnly; updateTopFilterCount();}
+function clearTopFilter(){
+cefrSel = "all"; posSel = "all"; starOnly = false;
+document.getElementById("cefrsel").value = "all";
+document.getElementById("possel").value = "all";
+updateTopFilterCount();
+}
+function enterFilterStudy(){
+if(reviewing) exitReviewState();
+studySource = "filter";
+buildList();
+showView("study");
+if(autoReview && !reviewing && reviewCount() >= 5){ startReview(); return;}
+scheduleAutoSpeak(cur());
+}
+function enterFilterList(){
+if(reviewing) exitReviewState();
+listSource = "filter";
+renderWordList();
+showView("wordlist");
+}
+function sortedEntries(ws, lf, lm){
+if(listSort === "alpha") return ws.slice().sort(cmpWord);
 const missOf = e => lm[fkey(e)] || 0;
 const t1 = [], t2 = [];
 ws.forEach(e => { (lf[fkey(e)] || missOf(e) >= 1)? t1.push(e): t2.push(e);});
@@ -624,6 +762,7 @@ t1.sort((a,b) => (missOf(b)-missOf(a)) || ((lf[fkey(a)]?0:1)-(lf[fkey(b)]?0:1)) 
 t2.sort(cmpWord);
 return t1.concat(t2);
 }
+function sortedBlockWords(lf, lm){ return sortedEntries(DATA.filter(e => e.blk === currentBlock), lf, lm);}
 function setListSort(s){ listSort = s; renderWordList();}
 function togglePos(el){
 let n = el.nextElementSibling;
@@ -634,12 +773,14 @@ n = n.nextElementSibling;
 }
 function enterBlockList(n){
 if(reviewing) exitReviewState();
+listSource = "block";
 currentBlock = n;
 renderWordList();
 showView("wordlist");
 }
 function showWordList(){
 if(reviewing) exitReviewState();
+listSource = studySource;
 renderWordList();
 showView("wordlist");
 }
@@ -649,8 +790,7 @@ showView("wordlist");
 // 未確認：どちらの印もなく間違え 0。3つの合計は常にブロックの語数。
 // fl/ln/ms は呼ぶ側のストア（render() はメモリ上の flags/learned/miss、
 // renderWordList() は localStorage から読み直した lf/ll/lm）。
-function blockProgressHtml(fl, ln, ms){
-const ws = DATA.filter(e => e.blk===currentBlock);
+function progressHtml(fl, ln, ms, ws, title){
 let nl = 0, ld = 0, uc = 0;
 ws.forEach(e => {
 const k = fkey(e);
@@ -662,15 +802,17 @@ else uc++;
 const total = ws.length || 1;
 const pct = n => Math.round(n / total * 100);
 const w = n => (n / total * 100).toFixed(1) + "%";
-return '<div class="blkprog"><span class="blktitle">ブロックNo.' + currentBlock + '</span>'
+return '<div class="blkprog"><span class="blktitle">' + esc(title) + '</span>'
 + '<div class="blkbar"><div class="seg seg-learned" style="width:' + w(ld) + '"></div>'
 + '<div class="seg seg-notlearned" style="width:' + w(nl) + '"></div>'
 + '<div class="seg seg-unchecked" style="width:' + w(uc) + '"></div>'
 + '<div class="blkticks"></div></div>'
 + '<div class="bpleg"><span><span class="sw" style="background:#22c55e"></span>✓ 覚えた ' + ld + '語 (' + pct(ld) + '%)</span>'
 + '<span><span class="sw" style="background:#f43f5e"></span>覚えてない ' + nl + '語 (' + pct(nl) + '%)</span>'
-+ '<span><span class="sw" style="background:#cbd5e1"></span>未確認 ' + uc + '語 (' + pct(uc) + '%)</span></div></div>';
++ '<span><span class="sw" style="background:#c3d9c9"></span>未確認 ' + uc + '語 (' + pct(uc) + '%)</span></div></div>';
 }
+function blockProgressHtml(fl, ln, ms){ return progressHtml(fl, ln, ms, DATA.filter(e => e.blk===currentBlock), "ブロックNo." + currentBlock);}
+function filterProgressHtml(fl, ln, ms){ return progressHtml(fl, ln, ms, topFilterEntries(), "絞り込み：" + topFilterLabel());}
 function renderWordList(){
 // 覚えてない・覚えた・✕は表示のたびに localStorage から読み直す（勉強画面で変えた印が
 // 戻ったときに正しく出るようにする）。
@@ -678,30 +820,53 @@ let lf = {}, lm = {}, ll = {};
 try { lf = JSON.parse(localStorage.getItem(FLAG_KEY) || "{}") || {};} catch(e) { lf = {};}
 try { lm = JSON.parse(localStorage.getItem(MISS_KEY) || "{}") || {};} catch(e) { lm = {};}
 try { ll = JSON.parse(localStorage.getItem(LEARNED_KEY) || "{}") || {};} catch(e) { ll = {};}
+const isFilter = listSource === "filter";
 const b = BLOCK_BY_NO.get(currentBlock);
-const ws = sortedBlockWords(lf, lm);
+const ws = isFilter? sortedEntries(topFilterEntries(), lf, lm): sortedBlockWords(lf, lm);
 let h = '<div class="wlhead">';
+if(isFilter){
+h += '<h2>絞り込み：' + esc(topFilterLabel()) + '</h2>';
+h += '<span class="kw">' + ws.length.toLocaleString() + '語</span></div>';
+h += filterProgressHtml(lf, ll, lm);
+h += '<div style="margin:6px 0"><button class="startbtn" onclick="enterFilterStudy()">学習スタート</button>';
+} else {
 h += '<h2>ブロックNo.' + b.n + '　' + esc(GROUP_LABEL[b.g]) + '・' + esc(b.c) + (BAND_LABEL[b.b]? '・' + esc(BAND_LABEL[b.b]): '') + '</h2>';
 h += '<span class="kw">' + b.cnt + '語　' + esc(b.first) + ' 〜 ' + esc(b.last) + '</span></div>';
 h += blockProgressHtml(lf, ll, lm);
 h += '<div style="margin:6px 0"><button class="startbtn" onclick="enterBlock(currentBlock)">学習スタート</button>';
+}
 h += '<span class="note">並び替え：</span><button onclick="setListSort(\'review\')" class="' + (listSort==="review"? "on": "") + '">要復習順</button>';
 h += '<button onclick="setListSort(\'alpha\')" class="' + (listSort==="alpha"? "on": "") + '">アルファベット順</button></div>';
 ws.forEach(e => {
 const k = fkey(e);
 const mc = lm[k] || 0;
-h += '<button class="wlrow" onclick="startStudyAtWord(' + e._i + ')"><span class="wlw">' + esc(e.w) + '</span>'
+h += '<div class="wlrow"><button class="wlmain" onclick="startStudyAtWord(' + e._i + ')"><span class="wlw">' + esc(e.w) + '</span>'
 + '<span class="wlm">' + esc(e.mean) + '</span>'
 + (ll[k]? '<span class="badge badge-learned">✓ 覚えた</span>': '')
 + (lf[k]? '<span class="badge badge-notlearned">覚えてない</span>': '')
 + (mc? '<span class="badge badge-miss">✕ ' + mc + '回</span>': '')
-+ '</button>';
++ '</button><button class="wlstar' + (isStarred(e)? ' on': '') + '" onclick="toggleStarInList(' + e._i + ')" title="★の付け外し">' + (isStarred(e)? '★': '☆') + '</button></div>';
 });
 document.getElementById("wordlist").innerHTML = h;
 }
 function startStudyAtWord(di){
 if(reviewing) exitReviewState();
 const target = DATA[di];
+if(listSource === "filter"){
+studySource = "filter";
+flagOnly=false; shuffle=false; missMin=0;
+document.getElementById("miss").value="0";
+buildList();
+let i = list.findIndex(e => e._i===di);
+if(i < 0){
+const pos = list.filter(x => cmpWord(x, target) < 0).length;
+list.splice(pos, 0, target);
+i = pos;
+}
+idx = i; reveal=1; quiz=null; spell=null;
+showView("study"); render(); window.scrollTo(0,0);
+return;
+}
 flagOnly=false; shuffle=false; missMin=0;
 document.getElementById("miss").value="0";
 if(target.blk !== currentBlock){ currentBlock = target.blk;}
@@ -720,10 +885,11 @@ showView("study"); render(); window.scrollTo(0,0);
 // 覚えた単語は、その周では出さない（1周したらまた出る）。覚えたものだけの
 // ブロックでは、空リストにならないよう全ブロックを出す。
 let passExcludesLearned = false;
-function buildBlockList(includeLearned){
+function buildList(includeLearned){
 removedStack = [];
 if(reviewing) exitReviewState();
-const base = DATA.filter(e => e.blk===currentBlock && (!flagOnly || flags[fkey(e)]) && (missMin===0 || missCount(e) >= missMin) &&!isSnoozed(e));
+const src = studySource === "filter"? topFilterEntries(): DATA.filter(e => e.blk===currentBlock);
+const base = src.filter(e => (!flagOnly || flags[fkey(e)]) && (missMin===0 || missCount(e) >= missMin) &&!isSnoozed(e));
 const eligible = base.filter(e => !learned[fkey(e)]);
 if(includeLearned || !eligible.length){
 list = base;
@@ -737,6 +903,7 @@ idx = 0; reveal = 1; quiz = null; spell = null;
 quizScore = {ok:0, total:0}; spellScore = {ok:0, total:0};
 render();
 }
+function buildBlockList(includeLearned){ studySource = "block"; buildList(includeLearned);}
 function enterBlock(n){
 if(reviewing) exitReviewState();
 currentBlock = n;
@@ -792,7 +959,8 @@ return e.exj.split("\n").map(l => '<div class="exjp">' + esc(l) + '</div>').join
 }
 function metaHtml(e){
 const src = e.src? esc(e.src): "なし";
-const star = e.star? '<span class="badge badge-star">★ 優先</span>': "";
+const starred = isStarred(e);
+const star = '<button class="badge badge-star starbadge' + (starred? ' on': '') + '" onclick="toggleStarCurrent()" title="★の付け外し [6]">' + (starred? '★ 優先': '☆ 優先') + '</button>';
 const lv = e.level? '<span class="badge badge-lav">レベル：' + esc(e.level) + '</span>': "";
 const basic = e.basic? '<span class="badge badge-basic">基礎語</span>': "";
 const mc = missCount(e);
@@ -808,6 +976,7 @@ if (pruneSnooze()) saveSnooze();
 document.getElementById("flagcount").textContent = "覚えてない " + flagCount() + "語";
 document.getElementById("learnedcount").textContent = "✓ 覚えた " + learnedCount() + "語";
 document.getElementById("misscount").textContent = "✕ " + missCountAll() + "語";
+document.getElementById("starcount").textContent = "★ " + starCount().toLocaleString() + "語";
 const qp = document.getElementById("reviewqpill");
 const qn = reviewCount();
 qp.textContent = "復習待ち " + qn + "語";
@@ -834,7 +1003,7 @@ const accents = {learn:"", hint:"accent-lav", quiz:"accent-mint", spell:"accent-
 ["learn","hint","quiz","spell"].forEach(m => {
 document.getElementById("m-"+m).className = accents[m] + ((mode===m)? " on": "");
 });
-document.getElementById("blockprog").innerHTML = blockProgressHtml(flags, learned, miss);
+document.getElementById("blockprog").innerHTML = studySource === "filter"? filterProgressHtml(flags, learned, miss): blockProgressHtml(flags, learned, miss);
 // ✕ボタンはクイズ・スペリングでのみ表示（単語・頭文字では隠す）。✕ n回の表示（#misspill）は全モードで出す。
 const showMissBtns = (mode==="quiz" || mode==="spell");
 document.getElementById("missbtn").style.display = showMissBtns? "": "none";
@@ -853,8 +1022,8 @@ mp.textContent = mcNow? "✕ " + mcNow + "回": "✕ 9回";
 mp.style.visibility = mcNow? "visible": "hidden";
 if(!e){
 card.innerHTML = countTopHtml() + (flagOnly
-? '<p>覚えてないにした単語が、このブロックにはまだありません。<br>単語モードで「覚えてない」をつけてみましょう。</p>'
-: '<p>このブロックにあう単語がありません。絞り込みを変えてみてください。</p>');
+? '<p>覚えてないにした単語が、ここにはまだありません。<br>単語モードで「覚えてない」をつけてみましょう。</p>'
+: '<p>あう単語がありません。絞り込みを変えてみてください。</p>');
 return;
 }
 if(mode==="learn") renderLearn(e, card, tools);
@@ -879,7 +1048,8 @@ tools.innerHTML = flagButtonsHtml(e);
 }
 function flagButtonsHtml(e){
 return '<button id="learnedbtn" class="' + (learned[fkey(e)]? "on": "") + '" onclick="toggleLearned()">✓ 覚えた [1]</button>'
-+ '<button id="notlearnedbtn" class="' + (flags[fkey(e)]? "on": "") + '" onclick="toggleNotLearned()">覚えてない [2]</button>';
++ '<button id="notlearnedbtn" class="' + (flags[fkey(e)]? "on": "") + '" onclick="toggleNotLearned()">覚えてない [2]</button>'
++ '<button id="starbtn" class="' + (isStarred(e)? "on": "") + '" onclick="toggleStarCurrent()">' + (isStarred(e)? "★": "☆") + ' 優先 [6]</button>';
 }
 function hintDisplay(w, n){
 let li = 0, out = "";
@@ -1041,11 +1211,11 @@ render(); return;
 }
 setLearnedFlag(e);
 if(reviewing){ render(); return;}
-if(flagOnly){ buildBlockList(); return;}
+if(flagOnly){ buildList(); return;}
 removedStack.push({e:e, idx:idx, list:list});
 list.splice(idx, 1);
 if(list.length === 0){
-buildBlockList(true);
+buildList(true);
 return;
 }
 if(idx >= list.length) idx = list.length - 1;
@@ -1064,7 +1234,7 @@ if(queueForReview(k)) return;
 } else {
 if(!miss[k]){ const qi = reviewq.indexOf(k); if(qi >= 0){ reviewq.splice(qi, 1); saveReviewQ();}}
 }
-if(flagOnly){ buildBlockList();} else { render();}
+if(flagOnly){ buildList();} else { render();}
 }
 function snoozeEntry(){
 const e = cur(); if(!e) return;
@@ -1168,15 +1338,17 @@ const l = learnedCount();
 const m = missCountAll();
 const q = reviewCount();
 const s = snoozeCount();
-if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
+const st = starCount();
+if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n★ 優先：" + st + "語（付け外しの記録も消え、リストの★に戻ります）\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 for (const k in learned){ if(isSmartKey(k)) delete learned[k];}
 for (const k in miss){ if(isSmartKey(k)) delete miss[k];}
 for (const k in snooze){ if(isSmartKey(k)) delete snooze[k];}
+for (const k in starOverrides){ if(isSmartKey(k)) delete starOverrides[k];}
 reviewq = reviewq.filter(k => !isSmartKey(k));
-saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ();
+saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveStar();
 const ck = cur()? fkey(cur()): null;
-buildBlockList();
+buildList();
 if (ck) {
 const ni = list.findIndex(e => fkey(e) === ck);
 if (ni >= 0 && ni!== idx) { idx = ni; render();}
@@ -1195,11 +1367,13 @@ exportedAt: d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate())
 flagCount: flagCount(),
 learnedCount: learnedCount(),
 missCount: missCountAll(),
+starCount: starCount(),
 flags: flags,
 learned: learned,
 miss: miss,
 reviewq: reviewq,
 snooze: snooze,
+star: starOverrides,
 custom: customEntries
 }, null, 2);
 }
@@ -1214,7 +1388,7 @@ a.href = url;
 a.download = "eiken1smart_backup_" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + ".json";
 document.body.appendChild(a); a.click(); a.remove();
 setTimeout(() => URL.revokeObjectURL(url), 1000);
-showBackupMsg("バックアップを保存しました（覚えてない " + flagCount() + "件、覚えた " + learnedCount() + "件、間違え " + missCountAll() + "件）。");
+showBackupMsg("バックアップを保存しました（覚えてない " + flagCount() + "件、覚えた " + learnedCount() + "件、間違え " + missCountAll() + "件、★ " + starCount() + "件）。");
 } catch(e) {
 showBackupMsg("保存できませんでした。ブラウザの設定を確認してください。");
 }
@@ -1230,7 +1404,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver34 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver35 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1248,26 +1422,36 @@ if(obj.learned!== undefined && (typeof obj.learned!== "object" || Array.isArray(
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
 return {ok: false, error: "bad-format"};
 }
+if(obj.star!== undefined && (typeof obj.star!== "object" || Array.isArray(obj.star))){
+showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
+return {ok: false, error: "bad-format"};
+}
 if(obj.custom!== undefined && !Array.isArray(obj.custom)){
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
 return {ok: false, error: "bad-format"};
 }
-const nf = {}, nm = {}, nl = {};
+const nf = {}, nm = {}, nl = {}, ns = {};
 Object.keys(obj.flags).forEach(k => { if(k && obj.flags[k]) nf[k] = true;});
 Object.keys(obj.miss).forEach(k => { const v = obj.miss[k]; if(k && Number.isInteger(v) && v >= 1 && v <= 9) nm[k] = v;});
 if(obj.learned && typeof obj.learned === "object"){
 Object.keys(obj.learned).forEach(k => { if(k && obj.learned[k]) nl[k] = true;});
 }
+if(obj.star && typeof obj.star === "object"){
+Object.keys(obj.star).forEach(k => { if(k && typeof obj.star[k] === "boolean") ns[k] = obj.star[k];});
+}
 // SMART のキーだけを置き換える。存在しないキーは掃除する。
 // 覚えたがない古いバックアップでは、今の覚えたを消さずに残す。
 const hasLearned = !!(obj.learned && typeof obj.learned === "object" && !Array.isArray(obj.learned));
+const hasStar = !!(obj.star && typeof obj.star === "object" && !Array.isArray(obj.star));
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 if(hasLearned){ for (const k in learned){ if(isSmartKey(k)) delete learned[k];}}
+if(hasStar){ for (const k in starOverrides){ if(isSmartKey(k)) delete starOverrides[k];}}
 for (const k in miss){ if(isSmartKey(k)) delete miss[k];}
 Object.assign(flags, nf);
 if(hasLearned) Object.assign(learned, nl);
+if(hasStar) Object.assign(starOverrides, ns);
 Object.assign(miss, nm);
-pruneStore(flags); pruneStore(learned); pruneStore(miss);
+pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(starOverrides);
 if(Array.isArray(obj.reviewq)){
 reviewq = [...new Set(obj.reviewq.filter(k => typeof k === "string"))]
 .filter(k => CUR_KEYS.has(k));
@@ -1282,14 +1466,15 @@ customEntries = obj.custom.filter(c => c && typeof c.w === "string" && c.w.trim(
 .map((c, i) => ({id: Number.isInteger(c.id)? c.id: i + 1, w: c.w, pos: c.pos || "フレーズ", mean: c.mean || "", ex: c.ex || "", exj: c.exj || ""}));
 saveCustomEntries();
 rebuildCustom();
-pruneStore(flags); pruneStore(learned); pruneStore(miss);
+pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(starOverrides);
 reviewq = reviewq.filter(k => CUR_KEYS.has(k));
 }
-saveFlags(); saveLearned(); saveMiss(); saveReviewQ(); saveSnooze();
-buildBlockList();
-const fc = flagCount(), lc = learnedCount(), mc = missCountAll();
-showBackupMsg("覚えてない " + fc + "件、覚えた " + lc + "件、間違え " + mc + "件を読み込みました。");
-return {ok: true, flagCount: fc, learnedCount: lc, missCount: mc};
+saveFlags(); saveLearned(); saveMiss(); saveReviewQ(); saveSnooze(); saveStar();
+buildList();
+const fc = flagCount(), lc = learnedCount(), mc = missCountAll(), sc = starCount();
+showBackupMsg("覚えてない " + fc + "件、覚えた " + lc + "件、間違え " + mc + "件、★ " + sc + "件を読み込みました。");
+updateTopFilterCount();
+return {ok: true, flagCount: fc, learnedCount: lc, missCount: mc, starCount: sc};
 }
 function importBackupFile(file){
 if(!file) return;
@@ -1314,7 +1499,7 @@ removedStack = [];
 if(!list.length) return;
 if(reviewing && idx >= list.length-1){ endReview(); return;}
 if(!reviewing && passExcludesLearned && idx >= list.length-1){
-buildBlockList(true);
+buildList(true);
 return;
 }
 idx = (idx+1)%list.length; reveal=1; quiz=null; spell=null; render();
@@ -1327,7 +1512,7 @@ const hits = DATA.filter(e => e.w.toLowerCase().includes(q) || e.mean.includes(q
 if(!hits.length){ box.innerHTML = '<p class="note">見つかりませんでした。</p>'; return;}
 let h = '<p class="note">' + hits.length + '件' + (hits.length>=50? "（最初の50件）": "") + ' — タップするとそのブロックへ移動します</p>';
 hits.forEach(e => {
-h += '<button onclick="jumpToWord(' + e._i + ')">【ブロックNo.' + e.blk + (e.cat!=="word"? '・' + CAT_LABEL[e.cat]: '') + '】' + esc(e.w) + ' — ' + esc(e.mean) + '（No.' + e.no + '）</button>';
+h += '<button onclick="jumpToWord(' + e._i + ')">【ブロックNo.' + e.blk + (e.cat!=="word"? '・' + CAT_LABEL[e.cat]: '') + '】' + (isStarred(e)? '★ ': '') + esc(e.w) + ' — ' + esc(e.mean) + '（No.' + e.no + '）</button>';
 });
 box.innerHTML = h;
 }
@@ -1349,9 +1534,11 @@ document.getElementById("search").value=""; document.getElementById("searchres")
 showView("study"); render(); window.scrollTo(0,0);
 }
 }
-document.getElementById("miss").addEventListener("change", ev => { missMin = parseInt(ev.target.value, 10); buildBlockList();});
-document.getElementById("f-flag").addEventListener("click", () => { flagOnly =!flagOnly; buildBlockList();});
-document.getElementById("f-shuffle").addEventListener("click", () => { shuffle =!shuffle; buildBlockList();});
+document.getElementById("miss").addEventListener("change", ev => { missMin = parseInt(ev.target.value, 10); buildList();});
+document.getElementById("f-flag").addEventListener("click", () => { flagOnly =!flagOnly; buildList();});
+document.getElementById("f-shuffle").addEventListener("click", () => { shuffle =!shuffle; buildList();});
+document.getElementById("cefrsel").addEventListener("change", onTopFilterChange);
+document.getElementById("possel").addEventListener("change", onTopFilterChange);
 document.getElementById("search").addEventListener("input", ev => doSearch(ev.target.value));
 document.getElementById("backupfile").addEventListener("change", ev => { importBackupFile(ev.target.files && ev.target.files[0]); ev.target.value = "";});
 
@@ -1442,11 +1629,11 @@ if(currentBlock >= 204 && !BLOCK_BY_NO.has(currentBlock)) currentBlock = 1;
 }
 function migrateCustomKey(oldKey, newKey){
 if(oldKey === newKey) return;
-[flags, learned, miss, snooze].forEach(store => {
+[flags, learned, miss, snooze, starOverrides].forEach(store => {
 if(store[oldKey] !== undefined){ store[newKey] = store[oldKey]; delete store[oldKey];}
 });
 reviewq = reviewq.map(k => k === oldKey? newKey: k);
-saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ();
+saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveStar();
 }
 function saveCustom(){
 const w = document.getElementById("cu-word").value.trim();
@@ -1535,6 +1722,13 @@ if (mode === "learn" || mode === "hint") return;
 if (!cur()) return;
 markMiss(); return;
 }
+if (ev.key === "6") {
+if (ev.repeat) return;
+if (t.tagName === "SELECT") return;
+if (t.id === "search" || t.id === "spellinput") return;
+if (!cur()) return;
+toggleStarCurrent(); return;
+}
 if (ev.key === "0") {
 if (ev.repeat) return;
 if (t.tagName === "SELECT") return;
@@ -1577,7 +1771,7 @@ list.splice(idx, 1);
 reveal = 1; quiz = null; spell = null;
 if(list.length === 0){
 if(reviewing){ endReview(); return;}
-buildBlockList(true);
+buildList(true);
 return;
 }
 if(idx >= list.length) idx = 0;
@@ -1604,6 +1798,7 @@ swipeJudge(dx);
 })();
 renderCustomGroup();
 buildBlockList();
+updateTopFilterCount();
 showView("overview");
 </script>
 </body></html>

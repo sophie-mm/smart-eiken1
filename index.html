@@ -308,8 +308,20 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 .sheetitem{font-size:10pt;padding:1px 2px}
 .sheetitem:has(input:checked){background:none}
 }
+#printarea{display:none}
+@media print{
+@page{margin:7mm}
+body.printing-checked #sheetview{display:none !important}
+body.printing-checked #printarea{display:block !important}
+#printarea h2{font-size:14pt;color:#14532d;margin:0 0 6px}
+.printblock{margin:0 0 8px}
+.printblock h3{font-size:10pt;color:#14532d;margin:6px 0 3px;border-bottom:1px solid #86efac;padding-bottom:2px}
+.printgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px 16px}
+.printitem{font-size:10pt;line-height:1.55;break-inside:avoid;border-bottom:1px dotted #c3d9c9;padding:2px 0}
+.printmean{color:#2f4636}
+}
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver40</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver41</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div id="cefrfilter" class="filterbox">
 <span class="cefrtitle">絞り込み</span>
 <label>カテゴリ <select id="catsel">
@@ -416,11 +428,13 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <button onclick="sheetBulk(false)">表示中のチェックを外す</button>
 <button onclick="sheetClearAllChecks()">全チェック解除</button>
 <button id="sheet-undo" onclick="sheetUndoBulk()" disabled>元に戻す</button>
-<button onclick="window.print()">印刷</button>
+<button onclick="window.print()">表示中を印刷</button>
+<button onclick="printChecked()">☑だけ印刷（日本語訳入り）</button>
 <button onclick="showOverview()">← TOP画面へ</button>
 </div>
 <p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェックはそのまま保存されます。勉強はTOP画面の絞り込みで「☑だけ」＋カテゴリを選んでね。</p>
 <div id="sheetbody"></div>
+<div id="printarea"></div>
 </div>
 <div id="customview" style="display:none">
 <button onclick="showOverview()">← TOP画面へ</button>
@@ -483,7 +497,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <h3>絞り込み（TOP画面）</h3>
 <p>タイトルの下でカテゴリ・CEFR・品詞を選ぶと、あう語の数が表示されます。「★だけ」や「☑だけ」とカテゴリを組み合わせれば、「☑だけ＋最重要」「☑だけ＋長文対策」のように勉強できます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
 <h3>チェックシート</h3>
-<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェック（☑）を付けられます。最初は全部未チェックです。カテゴリで表示を切り替えたり、表示中全部にチェックを付けたり外したり、全チェック解除もできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
+<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェック（☑）を付けられます。最初は全部未チェックです。カテゴリで表示を切り替えたり、表示中全部にチェックを付けたり外したり、全チェック解除もできます（元に戻す付き）。「表示中を印刷」でシートをそのまま印刷、「☑だけ印刷（日本語訳入り）」でチェックしたものだけを日本語訳付きで印刷できます。</p>
 <h3>★とチェック（☑）</h3>
 <p>「★」はリストで優先度の高い語の印で、消したり付けたりはできません。チェック（☑）はそれとは別に、分からない語に自分で付ける印です。単語・頭文字モードの「☑ チェック [6]」ボタン、カードのチェックバッジ、一覧の右の☑／☐、チェックシートで付け外しできます。チェックはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★と☑の数が表示されます。</p>
 <h3>絞り込み（勉強画面）</h3>
@@ -910,6 +924,27 @@ saveCheck();
 renderSheet();
 updateTopFilterCount();
 }
+function printChecked(){
+const entries = DATA.filter(isChecked);
+if(!entries.length){ alert("チェックしたものがありません。先にチェックシートでチェックしてね。"); return;}
+let h = '<h2>チェックした単語・フレーズ（' + entries.length.toLocaleString() + '件）</h2>';
+let curBlk = null;
+entries.forEach(e => {
+if(e.blk !== curBlk){
+if(curBlk !== null) h += '</div></div>';
+curBlk = e.blk;
+const b = BLOCK_BY_NO.get(curBlk);
+h += '<div class="printblock"><h3>' + esc(b? GROUP_LABEL[b.g]: "") + '・ブロックNo.' + curBlk + (b && b.c? '・' + esc(b.c): '') + '</h3><div class="printgrid">';
+}
+h += '<div class="printitem">☑ <b>' + esc(e.w) + '</b> <span class="printmean">' + esc(e.mean) + '</span></div>';
+});
+if(curBlk !== null) h += '</div></div>';
+document.getElementById("printarea").innerHTML = h;
+document.body.classList.add("printing-checked");
+window.print();
+setTimeout(() => document.body.classList.remove("printing-checked"), 500);
+}
+window.addEventListener("afterprint", () => document.body.classList.remove("printing-checked"));
 function sortedEntries(ws, lf, lm){
 if(listSort === "alpha") return ws.slice().sort(cmpWord);
 const missOf = e => lm[fkey(e)] || 0;
@@ -1564,7 +1599,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver40 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver41 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");

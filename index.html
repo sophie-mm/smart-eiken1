@@ -321,7 +321,7 @@ body.printing-checked #printarea{display:block !important}
 .printmean{color:#2f4636}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver41</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver42</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div id="cefrfilter" class="filterbox">
 <span class="cefrtitle">絞り込み</span>
 <label>カテゴリ <select id="catsel">
@@ -434,8 +434,8 @@ body.printing-checked #printarea{display:block !important}
 </div>
 <p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェックはそのまま保存されます。勉強はTOP画面の絞り込みで「☑だけ」＋カテゴリを選んでね。</p>
 <div id="sheetbody"></div>
-<div id="printarea"></div>
 </div>
+<div id="printarea"></div>
 <div id="customview" style="display:none">
 <button onclick="showOverview()">← TOP画面へ</button>
 <h2>単語・句動詞を追加</h2>
@@ -942,7 +942,6 @@ if(curBlk !== null) h += '</div></div>';
 document.getElementById("printarea").innerHTML = h;
 document.body.classList.add("printing-checked");
 window.print();
-setTimeout(() => document.body.classList.remove("printing-checked"), 500);
 }
 window.addEventListener("afterprint", () => document.body.classList.remove("printing-checked"));
 function sortedEntries(ws, lf, lm){
@@ -1599,7 +1598,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver41 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver42 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");

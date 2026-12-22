@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#052e16">
+<meta name="theme-color" content="#bbf7d0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,8 +13,8 @@
 <style>
 body{font-family:"UDデジタル教科書体 NK","UD デジタル 教科書体 NK","BIZ UDPGothic","BIZ UD Gothic","UD Shin Go","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;max-width:980px;margin:8px auto;padding:0 10px 24px;line-height:1.9;color:#1c2b21;background:#eef7f0}
 h1{font-size:22px;color:#052e16;margin:6px 0 2px}
-h1 .ttl-badge{display:inline-block;background:#052e16;color:#fff;font-size:13px;font-weight:bold;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:8px}
-h1 .ttl-badge.ver{background:#15803d}
+h1 .ttl-badge{display:inline-block;background:#15803d;color:#fff;font-size:13px;font-weight:bold;padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:8px}
+h1 .ttl-badge.ver{background:#0d9488}
 h1 .hdbtn{font-size:12px;padding:3px 10px;margin:0 0 0 6px;vertical-align:middle;white-space:nowrap}
 button{font-size:16px;padding:11px 20px;margin:4px 6px 4px 0;border-radius:12px;border:1px solid #c3d9c9;background:#fff;color:#1c2b21;cursor:pointer;box-shadow:0 1px 3px rgba(5,46,22,.08)}
 button:hover{background:#f0fdf4;border-color:#4ade80}
@@ -138,10 +138,10 @@ button.resetbtn{font-size:11px;padding:2px 8px;color:#8aa695;background:transpar
 #helpview li{margin:2px 0}
 
 /* --- スマホ対応・かっこいい仕上げ (ver17) --- */
-body{background:linear-gradient(180deg,#052e16 0,#14532d 180px,#dcfce7 420px,#f0fdf4 100%);background-attachment:fixed}
-h1{color:#fff}
+body{background:linear-gradient(180deg,#a7e8bd 0,#d9f6e3 200px,#f0fdf4 440px,#f7fef9 100%);background-attachment:fixed}
+h1{color:#14532d}
 .headpills .score{box-shadow:0 2px 8px rgba(5,46,22,.25)}
-.grouphead{background:linear-gradient(90deg,#052e16,#166534 60%,#0d9488)}
+.grouphead{background:linear-gradient(90deg,#166534,#15803d 60%,#0d9488)}
 .card{border:none;border-radius:20px;box-shadow:0 10px 30px rgba(5,46,22,.14)}
 button{border-radius:14px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{transform:scale(.97)}
@@ -198,7 +198,7 @@ input[type=text],select{font-size:16px;padding:13px 12px;border-radius:14px}
 }
 
 /* --- ver18: 丸数字なし・配置改善 --- */
-.modebox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(5,46,22,.92);padding:6px;border-radius:18px;margin:10px 0 8px;box-shadow:0 8px 22px rgba(5,46,22,.28)}
+.modebox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(22,101,52,.92);padding:6px;border-radius:18px;margin:10px 0 8px;box-shadow:0 8px 22px rgba(5,46,22,.28)}
 .modebox button{margin:0;padding:9px 2px 7px;border:none;background:transparent;color:#c3d9c9;box-shadow:none;border-radius:13px;line-height:1.25}
 .modebox button:hover{background:rgba(255,255,255,.10)}
 .modebox button .men{display:block;font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -261,7 +261,7 @@ button.blkbtn{height:32px}
 .blkflow button.blkbtn,.blkflow button.posbox{box-sizing:border-box;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;margin:0;flex:0 0 auto}
 @media (max-width:700px){.blkflow button.blkbtn,.blkflow button.posbox{width:48px;height:48px;min-width:48px;min-height:48px}}
 /* --- ver35: CEFR×品詞絞り込み・★付け外し --- */
-#cefrfilter{margin:8px 0;background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(5,46,22,.20)}
+#cefrfilter{margin:8px 0;background:rgba(255,255,255,.92);border:1px solid #86efac;border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(22,101,52,.14)}
 #cefrfilter .cefrtitle{font-weight:bold;color:#14532d;font-size:15px}
 #cefrfilter label{font-size:13px;color:#2f4636}
 #cefrfilter select{font-size:14px;padding:7px 8px;margin:0}
@@ -277,10 +277,47 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 #starbtn{border:2px solid #fcd34d;color:#92400e;font-weight:bold}
 #starbtn.on{background:#f59e0b;border-color:#d97706;color:#fff}
 @media (max-width:640px){#cefrfilter{gap:6px}#cefrfilter button{padding:10px 10px}.wlmain{font-size:14px;padding:10px}.wlstar{padding:10px}}
+/* --- ver36: チェックシート --- */
+.sheetcontrols{background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;box-shadow:0 4px 14px rgba(22,101,52,.12)}
+.sheetcontrols .sheettitle{font-weight:bold;color:#14532d;font-size:16px}
+.sheetcontrols label{font-size:13px;color:#2f4636}
+.sheetcontrols select{font-size:14px;padding:7px 8px;margin:0}
+.sheetcontrols button{font-size:13px;padding:8px 11px;margin:0}
+.sheetnote{font-size:13px;color:#4b6353;margin:4px 2px}
+.sheetblock{background:#fff;border:1px solid #dcebe0;border-radius:12px;padding:8px 10px;margin:8px 0;content-visibility:auto;contain-intrinsic-size:auto 640px}
+.sheetblock h3{font-size:14px;color:#14532d;margin:2px 0 6px}
+.sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 10px}
+.sheetgrid.phrasegrid{grid-template-columns:repeat(2,1fr)}
+.sheetitem{display:flex;align-items:center;gap:6px;font-size:14px;padding:3px 6px;border-radius:8px;cursor:pointer;min-width:0}
+.sheetitem span{overflow-wrap:anywhere}
+.sheetitem:hover{background:#f0fdf4}
+.sheetitem:has(input:checked){background:#fef3c7;font-weight:bold}
+.sheetitem input{width:17px;height:17px;flex:none;accent-color:#d97706;cursor:pointer}
+@media (max-width:640px){.sheetgrid{grid-template-columns:repeat(2,1fr)}.sheetgrid.phrasegrid{grid-template-columns:1fr}.sheetitem{font-size:13px;padding:5px 4px}}
+@media print{
+body{background:#fff !important;max-width:none;margin:0;padding:0}
+h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#customview,.sheetcontrols,.sheetnote{display:none !important}
+#sheetview{display:block !important}
+.sheetblock{border:none;border-radius:0;padding:2px 0;margin:0 0 6px;content-visibility:visible}
+.sheetblock h3{font-size:10pt}
+.sheetgrid{grid-template-columns:repeat(3,1fr)}
+.sheetgrid.phrasegrid{grid-template-columns:repeat(2,1fr)}
+.sheetitem{font-size:10pt;padding:1px 2px}
+.sheetitem:has(input:checked){background:none}
+}
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver35</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver37</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div id="cefrfilter" class="filterbox">
-<span class="cefrtitle">CEFR×品詞で絞り込み</span>
+<span class="cefrtitle">絞り込み</span>
+<label>カテゴリ <select id="catsel">
+<option value="all">全部</option>
+<option value="両方">最重要</option>
+<option value="語彙のみ">語彙対策</option>
+<option value="長文のみ">長文対策</option>
+<option value="なし">補強用</option>
+<option value="フレーズ">フレーズ・句動詞</option>
+<option value="追加">自分で追加</option>
+</select></label>
 <label>CEFR <select id="cefrsel">
 <option value="all">全部</option>
 <option value="band1">1級帯（0-(1級)・C2・C1）</option>
@@ -308,6 +345,7 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 <button id="cefr-start" class="startbtn" onclick="enterFilterStudy()">学習スタート</button>
 <button id="cefr-list" onclick="enterFilterList()">一覧</button>
 <button id="cefr-clear" onclick="clearTopFilter()">クリア</button>
+<button id="sheet-open" onclick="showSheet()">☑ チェックシート</button>
 </div>
 <div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="starcount" class="score" style="background:#fef3c7;color:#92400e"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
@@ -357,6 +395,30 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 </div>
 <div class="footerrow" id="studyfooter"><button id="helplink" class="resetbtn" onclick="showHelp()">使い方</button><button id="backup-export" class="resetbtn" onclick="exportBackup()">バックアップ保存</button><button id="backup-import" class="resetbtn" onclick="document.getElementById('backupfile').click()">バックアップ読込</button><input type="file" id="backupfile" accept=".json,application/json" style="display:none"><button id="resetdata" class="resetbtn" onclick="resetBrowserData()">ブラウザのデータをリセット</button><span id="backupmsg" class="note"></span></div>
 </div>
+<div id="sheetview" style="display:none">
+<div class="sheetcontrols">
+<span class="sheettitle">☑ チェックシート</span>
+<label>カテゴリ <select id="sheetcat">
+<option value="all">全部（17,211件）</option>
+<option value="両方">最重要</option>
+<option value="語彙のみ">語彙対策</option>
+<option value="長文のみ">長文対策</option>
+<option value="なし">補強用</option>
+<option value="フレーズ">フレーズ・句動詞</option>
+<option value="追加">自分で追加</option>
+</select></label>
+<span id="sheet-count" class="score"></span>
+<button onclick="sheetBulk(true)">表示中全部に★</button>
+<button onclick="sheetBulk(false)">表示中の★を外す</button>
+<button onclick="sheetClearAllStars()">全★解除</button>
+<button onclick="sheetResetStars()">元の★に戻す</button>
+<button id="sheet-undo" onclick="sheetUndoBulk()" disabled>元に戻す</button>
+<button onclick="window.print()">印刷</button>
+<button onclick="showOverview()">← TOP画面へ</button>
+</div>
+<p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェック＝★で、そのまま保存されます。勉強はTOP画面の絞り込みで「★だけ」＋カテゴリを選んでね。</p>
+<div id="sheetbody"></div>
+</div>
 <div id="customview" style="display:none">
 <button onclick="showOverview()">← TOP画面へ</button>
 <h2>単語・句動詞を追加</h2>
@@ -383,7 +445,7 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 <button id="helpback" onclick="showMain()">← 戻る</button>
 <h2>使い方</h2>
 <h3>このアプリについて</h3>
-<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★ 優先」は、リストで優先とされている語についています。★は自分で付けたり外したりできます（下の「★ 優先」参照）。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
+<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★」は、リストで★がついている語についています。★は自分で付けたり外したりできます（下の「★」参照）。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
 <h3>ブロックの見方</h3>
 <ul>
 <li>単語は、出題パターンと品詞・レベルで分けた 180ブロックに分かれています。1ブロックは最大100語です。</li>
@@ -412,13 +474,15 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 <li>3：頭文字モードで「＋1字」と同じく1文字表示します。</li>
 <li>4：頭文字モードで「全部表示」と同じく全部表示します。</li>
 <li>5：4択クイズ・スペリングのときにだけ、✕間違えたの回数を1増やします。単語・頭文字モードでは使えません（覚えてない [2] を使ってください）。</li>
-<li>6：★ 優先を付けたり外したりします。</li>
+<li>6：★を付けたり外したりします。</li>
 <li>0：しばらく出さない（3日間出てこないようにします）。</li>
 </ul>
-<h3>CEFR×品詞で絞り込み（TOP画面）</h3>
-<p>タイトルの下でCEFRと品詞を選ぶと、あう語の数が表示されます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
-<h3>★ 優先</h3>
-<p>単語・頭文字モードの「★ 優先 [6]」ボタン、カードの「★ 優先／☆ 優先」バッジ、一覧の右の★／☆で、★を付けたり外したりできます。最初はリストの★がついていて、付け外しはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★の数が表示されます。</p>
+<h3>絞り込み（TOP画面）</h3>
+<p>タイトルの下でカテゴリ・CEFR・品詞を選ぶと、あう語の数が表示されます。「★だけ」とカテゴリを組み合わせれば、「★だけ＋最重要」「★だけ＋長文対策」のように勉強できます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
+<h3>チェックシート</h3>
+<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェックすると★がつき、チェックを外すと★が消えます。カテゴリで表示を切り替えたり、表示中全部に★を付けたり外したり、全★解除や元の★へのリセットもできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
+<h3>★</h3>
+<p>単語・頭文字モードの「★ [6]」ボタン、カードの「★／☆」バッジ、一覧の右の★／☆で、★を付けたり外したりできます。最初はリストの★がついていて、付け外しはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★の数が表示されます。</p>
 <h3>絞り込み（勉強画面）</h3>
 <ul>
 <li>間違え：間違えた回数が1回以上／3回以上／5回以上のものだけを表示します。</li>
@@ -432,7 +496,7 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 <li>4つのモードで共通です。単語モードでつけた印は、頭文字モード・4択クイズ・スペリングでも同じ印として表示されます。ボタンは単語モードと頭文字モードにありますが、「1」「2」キーならどのモードでもつけられます。スペリングで正解すると自動で「覚えた」がつきます。</li>
 <li>覚えたにしたものは、ブロックを1周するまで勉強では出てきません。1周したらまた出てきます。単語一覧にはずっと表示されます。</li>
 <li>印はブラウザに保存されます。SMARTは自分だけの保存場所を使うので、最初は空の状態から始まります。</li>
-<li>「★ 優先」は最初はリストのデータによるもので、自分で付け外しできます。「覚えた」「覚えてない」とは別のものです。</li>
+<li>「★」は最初はリストのデータによるもので、自分で付け外しできます。「覚えた」「覚えてない」とは別のものです。</li>
 </ul>
 <h3>復習タイム</h3>
 <ul>
@@ -520,7 +584,8 @@ try { const mf = JSON.parse(localStorage.getItem(FLAG_MIRROR_KEY) || "{}"); if(m
 }
 let currentBlock = 1, view = "overview", returnView = "overview";
 let flagOnly = false, shuffle = false;
-let cefrSel = "all", posSel = "all", starOnly = false;
+let cefrSel = "all", posSel = "all", starOnly = false, catSel = "all";
+let sheetCat = "all", sheetUndo = null;
 let studySource = "block", listSource = "block";
 let missMin = 0;
 let list = [], idx = 0, mode = "learn";
@@ -553,7 +618,7 @@ try { const ms = JSON.parse(localStorage.getItem(STAR_MIRROR_KEY) || "{}"); if(m
 function saveStar(){ try { const t = JSON.stringify(starOverrides); localStorage.setItem(STAR_KEY, t); localStorage.setItem(STAR_MIRROR_KEY, t);} catch(e){}}
 function isStarred(e){ const k = fkey(e); return Object.prototype.hasOwnProperty.call(starOverrides, k)? !!starOverrides[k]: !!e.star;}
 function starCount(){ return DATA.filter(isStarred).length;}
-function setStar(e, on){ const k = fkey(e); if(on === !!e.star) delete starOverrides[k]; else starOverrides[k] = on; saveStar();}
+function setStar(e, on, save){ const k = fkey(e); if(on === !!e.star) delete starOverrides[k]; else starOverrides[k] = on; if(save !== false) saveStar();}
 function toggleStarEntry(e){ setStar(e, !isStarred(e));}
 function toggleStarCurrent(){ const e = cur(); if(!e) return; toggleStarEntry(e); updateTopFilterCount(); render();}
 function toggleStarInList(di){ toggleStarEntry(DATA[di]); updateTopFilterCount(); renderWordList();}
@@ -651,6 +716,7 @@ document.getElementById("wordlist").style.display = v==="wordlist"? "": "none";
 document.getElementById("studyview").style.display = v==="study"? "": "none";
 document.getElementById("helpview").style.display = v==="help"? "": "none";
 document.getElementById("customview").style.display = v==="custom"? "": "none";
+document.getElementById("sheetview").style.display = v==="sheet"? "": "none";
 helpOpen = (v==="help");
 document.getElementById("cefrfilter").style.display = v==="overview"? "": "none";
 if(v==="overview"){
@@ -708,12 +774,15 @@ if(posSel === "verb") return code.indexOf("2") >= 0 || code.indexOf("3") >= 0;
 if(posSel === "other") return /[67890]/.test(code);
 return code.indexOf(posSel) >= 0;
 }
-function matchesTopFilter(e){ return cefrMatch(e) && posMatch(e) && (!starOnly || isStarred(e));}
+function entryGroup(e){ const b = BLOCK_BY_NO.get(e.blk); return b? b.g: "";}
+function catMatch(e){ return catSel === "all" || entryGroup(e) === catSel;}
+function matchesTopFilter(e){ return catMatch(e) && cefrMatch(e) && posMatch(e) && (!starOnly || isStarred(e));}
 function topFilterEntries(){ return DATA.filter(matchesTopFilter).sort(cmpWord);}
 function topFilterLabel(){
+const g = {"all":"","両方":"最重要・","語彙のみ":"語彙対策・","長文のみ":"長文対策・","なし":"補強用・","フレーズ":"フレーズ・句動詞・","追加":"自分で追加・"}[catSel];
 const c = {"all":"CEFR全部","band1":"1級帯","1kyu":"0-(1級)","C2":"C2","C1":"C1","B2":"B2","B1":"B1","A2":"A2","A1":"A1"}[cefrSel];
 const p = {"all":"品詞全部","1":"名詞","verb":"動詞","2":"vi.","3":"vt.","4":"形容詞","5":"副詞","other":"その他","phrase":"フレーズ・句動詞"}[posSel];
-return c + "・" + p + (starOnly? "・★だけ": "");
+return g + c + "・" + p + (starOnly? "・★だけ": "");
 }
 function updateTopFilterCount(){
 const n = topFilterEntries().length;
@@ -728,13 +797,15 @@ const sc = document.getElementById("starcount");
 if(sc) sc.textContent = "★ " + starCount().toLocaleString() + "語";
 }
 function onTopFilterChange(){
+catSel = document.getElementById("catsel").value;
 cefrSel = document.getElementById("cefrsel").value;
 posSel = document.getElementById("possel").value;
 updateTopFilterCount();
 }
 function toggleStarOnly(){ starOnly = !starOnly; updateTopFilterCount();}
 function clearTopFilter(){
-cefrSel = "all"; posSel = "all"; starOnly = false;
+catSel = "all"; cefrSel = "all"; posSel = "all"; starOnly = false;
+document.getElementById("catsel").value = "all";
 document.getElementById("cefrsel").value = "all";
 document.getElementById("possel").value = "all";
 updateTopFilterCount();
@@ -752,6 +823,82 @@ if(reviewing) exitReviewState();
 listSource = "filter";
 renderWordList();
 showView("wordlist");
+}
+// --- チェックシート（全体・英語のみ、チェック＝★）---
+function sheetEntries(){ return DATA.filter(e => sheetCat === "all" || entryGroup(e) === sheetCat);}
+function updateSheetCounts(){
+const entries = sheetEntries();
+const shownStar = entries.filter(isStarred).length;
+const el = document.getElementById("sheet-count");
+if(el) el.textContent = "★ " + starCount().toLocaleString() + "語（表示中 " + entries.length.toLocaleString() + "件・うち★ " + shownStar.toLocaleString() + "件）";
+const ub = document.getElementById("sheet-undo");
+if(ub){ ub.disabled = !sheetUndo; ub.textContent = sheetUndo? "元に戻す（" + sheetUndo.label + "）": "元に戻す";}
+}
+function renderSheet(){
+const entries = sheetEntries();
+let h = "";
+let curBlk = null;
+entries.forEach(e => {
+if(e.blk !== curBlk){
+if(curBlk !== null) h += '</div></div>';
+curBlk = e.blk;
+const b = BLOCK_BY_NO.get(curBlk);
+const isPhrase = b && b.g === "フレーズ";
+h += '<div class="sheetblock"><h3>ブロックNo.' + curBlk + '　' + esc(b? GROUP_LABEL[b.g]: "") + (b && b.c? '・' + esc(b.c): '') + (b && BAND_LABEL[b.b]? '・' + esc(BAND_LABEL[b.b]): '') + '（' + (b? b.cnt: "") + '件）</h3>';
+h += '<div class="sheetgrid' + (isPhrase? ' phrasegrid': '') + '">';
+}
+h += '<label class="sheetitem"><input type="checkbox" data-i="' + e._i + '" onchange="sheetToggle(this)"' + (isStarred(e)? ' checked': '') + '><span>' + esc(e.w) + '</span></label>';
+});
+if(curBlk !== null) h += '</div></div>';
+if(!entries.length) h = '<p class="note">このカテゴリにはまだありません。</p>';
+document.getElementById("sheetbody").innerHTML = h;
+updateSheetCounts();
+}
+function showSheet(){
+if(reviewing) exitReviewState();
+renderSheet();
+showView("sheet");
+}
+function sheetToggle(input){
+const e = DATA[Number(input.dataset.i)];
+if(!e) return;
+setStar(e, !!input.checked);
+updateSheetCounts();
+updateTopFilterCount();
+}
+function sheetSnapshot(label){ sheetUndo = {label: label, data: JSON.stringify(starOverrides)};}
+function sheetBulk(on){
+const entries = sheetEntries();
+if(!on && !confirm("表示中の " + entries.length.toLocaleString() + "件の★を全部外しますか？")) return;
+sheetSnapshot(on? "表示中全部に★": "表示中の★を外す");
+entries.forEach(e => setStar(e, on, false));
+saveStar();
+renderSheet();
+updateTopFilterCount();
+}
+function sheetClearAllStars(){
+if(!confirm("全部の★（" + starCount().toLocaleString() + "語）を解除しますか？元のリストの★も消えます。「元に戻す」か「元の★に戻す」で復旧できます。")) return;
+sheetSnapshot("全★解除");
+DATA.forEach(e => setStar(e, false, false));
+saveStar();
+renderSheet();
+updateTopFilterCount();
+}
+function sheetResetStars(){
+if(!confirm("自分で付け外しした★をリセットして、元のリストの★に戻しますか？")) return;
+sheetSnapshot("元の★に戻す");
+starOverrides = {};
+saveStar();
+renderSheet();
+updateTopFilterCount();
+}
+function sheetUndoBulk(){
+if(!sheetUndo) return;
+try { starOverrides = JSON.parse(sheetUndo.data) || {};} catch(e) { starOverrides = {};}
+sheetUndo = null;
+saveStar();
+renderSheet();
+updateTopFilterCount();
 }
 function sortedEntries(ws, lf, lm){
 if(listSort === "alpha") return ws.slice().sort(cmpWord);
@@ -960,7 +1107,7 @@ return e.exj.split("\n").map(l => '<div class="exjp">' + esc(l) + '</div>').join
 function metaHtml(e){
 const src = e.src? esc(e.src): "なし";
 const starred = isStarred(e);
-const star = '<button class="badge badge-star starbadge' + (starred? ' on': '') + '" onclick="toggleStarCurrent()" title="★の付け外し [6]">' + (starred? '★ 優先': '☆ 優先') + '</button>';
+const star = '<button class="badge badge-star starbadge' + (starred? ' on': '') + '" onclick="toggleStarCurrent()" title="★の付け外し [6]">' + (starred? '★': '☆') + '</button>';
 const lv = e.level? '<span class="badge badge-lav">レベル：' + esc(e.level) + '</span>': "";
 const basic = e.basic? '<span class="badge badge-basic">基礎語</span>': "";
 const mc = missCount(e);
@@ -1049,7 +1196,7 @@ tools.innerHTML = flagButtonsHtml(e);
 function flagButtonsHtml(e){
 return '<button id="learnedbtn" class="' + (learned[fkey(e)]? "on": "") + '" onclick="toggleLearned()">✓ 覚えた [1]</button>'
 + '<button id="notlearnedbtn" class="' + (flags[fkey(e)]? "on": "") + '" onclick="toggleNotLearned()">覚えてない [2]</button>'
-+ '<button id="starbtn" class="' + (isStarred(e)? "on": "") + '" onclick="toggleStarCurrent()">' + (isStarred(e)? "★": "☆") + ' 優先 [6]</button>';
++ '<button id="starbtn" class="' + (isStarred(e)? "on": "") + '" onclick="toggleStarCurrent()">' + (isStarred(e)? "★": "☆") + ' [6]</button>';
 }
 function hintDisplay(w, n){
 let li = 0, out = "";
@@ -1339,7 +1486,7 @@ const m = missCountAll();
 const q = reviewCount();
 const s = snoozeCount();
 const st = starCount();
-if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n★ 優先：" + st + "語（付け外しの記録も消え、リストの★に戻ります）\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
+if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n★：" + st + "語（付け外しの記録も消え、リストの★に戻ります）\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 for (const k in learned){ if(isSmartKey(k)) delete learned[k];}
 for (const k in miss){ if(isSmartKey(k)) delete miss[k];}
@@ -1404,7 +1551,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver35 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver37 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1537,8 +1684,10 @@ showView("study"); render(); window.scrollTo(0,0);
 document.getElementById("miss").addEventListener("change", ev => { missMin = parseInt(ev.target.value, 10); buildList();});
 document.getElementById("f-flag").addEventListener("click", () => { flagOnly =!flagOnly; buildList();});
 document.getElementById("f-shuffle").addEventListener("click", () => { shuffle =!shuffle; buildList();});
+document.getElementById("catsel").addEventListener("change", onTopFilterChange);
 document.getElementById("cefrsel").addEventListener("change", onTopFilterChange);
 document.getElementById("possel").addEventListener("change", onTopFilterChange);
+document.getElementById("sheetcat").addEventListener("change", ev => { sheetCat = ev.target.value; renderSheet();});
 document.getElementById("search").addEventListener("input", ev => doSearch(ev.target.value));
 document.getElementById("backupfile").addEventListener("change", ev => { importBackupFile(ev.target.files && ev.target.files[0]); ev.target.value = "";});
 

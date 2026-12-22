@@ -309,7 +309,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 .sheetitem:has(input:checked){background:none}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver38</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver40</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div id="cefrfilter" class="filterbox">
 <span class="cefrtitle">絞り込み</span>
 <label>カテゴリ <select id="catsel">
@@ -403,7 +403,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <div class="sheetcontrols">
 <span class="sheettitle">☑ チェックシート</span>
 <label>カテゴリ <select id="sheetcat">
-<option value="all">全部（17,211件）</option>
+<option value="all">全部</option>
 <option value="両方">最重要</option>
 <option value="語彙のみ">語彙対策</option>
 <option value="長文のみ">長文対策</option>
@@ -419,7 +419,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <button onclick="window.print()">印刷</button>
 <button onclick="showOverview()">← TOP画面へ</button>
 </div>
-<p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェックは★とは別の印で、そのまま保存されます。元の★（優先度の高い語）は消えません。勉強はTOP画面の絞り込みで「☑だけ」＋カテゴリを選んでね。</p>
+<p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェックはそのまま保存されます。勉強はTOP画面の絞り込みで「☑だけ」＋カテゴリを選んでね。</p>
 <div id="sheetbody"></div>
 </div>
 <div id="customview" style="display:none">
@@ -483,7 +483,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <h3>絞り込み（TOP画面）</h3>
 <p>タイトルの下でカテゴリ・CEFR・品詞を選ぶと、あう語の数が表示されます。「★だけ」や「☑だけ」とカテゴリを組み合わせれば、「☑だけ＋最重要」「☑だけ＋長文対策」のように勉強できます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
 <h3>チェックシート</h3>
-<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェック（☑）を付けられます。チェックは★とは別の印で、元の★は消えません。カテゴリで表示を切り替えたり、表示中全部にチェックを付けたり外したり、全チェック解除もできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
+<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェック（☑）を付けられます。最初は全部未チェックです。カテゴリで表示を切り替えたり、表示中全部にチェックを付けたり外したり、全チェック解除もできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
 <h3>★とチェック（☑）</h3>
 <p>「★」はリストで優先度の高い語の印で、消したり付けたりはできません。チェック（☑）はそれとは別に、分からない語に自分で付ける印です。単語・頭文字モードの「☑ チェック [6]」ボタン、カードのチェックバッジ、一覧の右の☑／☐、チェックシートで付け外しできます。チェックはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★と☑の数が表示されます。</p>
 <h3>絞り込み（勉強画面）</h3>
@@ -623,15 +623,8 @@ if(!Object.keys(checks).length){
 try { const mc = JSON.parse(localStorage.getItem(CHECK_MIRROR_KEY) || "{}"); if(mc && typeof mc === "object" && Object.keys(mc).length) checks = mc;} catch(e){}
 }
 function saveCheck(){ try { const t = JSON.stringify(checks); localStorage.setItem(CHECK_KEY, t); localStorage.setItem(CHECK_MIRROR_KEY, t);} catch(e){}}
-// ver35〜37で★を付け外ししていた分の引き継ぎ：元の★でない語に付けた★は
-// チェックに移し、元の★を外していた分は捨てて元の★に戻す。
+// ver35〜37で★を付け外ししていた記録は捨てる（元の★に戻し、チェックは未チェックから始める）。
 try {
-const oldStar = JSON.parse(localStorage.getItem("eiken1smart_star_v1") || localStorage.getItem("eiken1smart_star_mirror_v1") || "{}");
-if(oldStar && typeof oldStar === "object"){
-let migrated = false;
-DATA.forEach(e => { if(oldStar[fkey(e)] === true && !e.star && !checks[fkey(e)]){ checks[fkey(e)] = true; migrated = true;}});
-if(migrated) saveCheck();
-}
 localStorage.removeItem("eiken1smart_star_v1");
 localStorage.removeItem("eiken1smart_star_mirror_v1");
 } catch(e){}
@@ -872,7 +865,7 @@ const isPhrase = b && b.g === "フレーズ";
 h += '<div class="sheetblock"><h3>ブロックNo.' + curBlk + '　' + esc(b? GROUP_LABEL[b.g]: "") + (b && b.c? '・' + esc(b.c): '') + (b && BAND_LABEL[b.b]? '・' + esc(BAND_LABEL[b.b]): '') + '（' + (b? b.cnt: "") + '件）</h3>';
 h += '<div class="sheetgrid' + (isPhrase? ' phrasegrid': '') + '">';
 }
-h += '<label class="sheetitem"><input type="checkbox" data-i="' + e._i + '" onchange="sheetToggle(this)"' + (isChecked(e)? ' checked': '') + '><span>' + esc(e.w) + (e.star? ' <span class="sheetstar">★</span>': '') + '</span></label>';
+h += '<label class="sheetitem"><input type="checkbox" data-i="' + e._i + '" onchange="sheetToggle(this)"' + (isChecked(e)? ' checked': '') + '><span>' + esc(e.w) + '</span></label>';
 });
 if(curBlk !== null) h += '</div></div>';
 if(!entries.length) h = '<p class="note">このカテゴリにはまだありません。</p>';
@@ -902,7 +895,7 @@ renderSheet();
 updateTopFilterCount();
 }
 function sheetClearAllChecks(){
-if(!confirm("全部のチェック（" + checkCount().toLocaleString() + "語）を解除しますか？元の★は消えません。「元に戻す」で復旧できます。")) return;
+if(!confirm("全部のチェック（" + checkCount().toLocaleString() + "語）を解除しますか？「元に戻す」で復旧できます。")) return;
 sheetSnapshot("全チェック解除");
 checks = {};
 saveCheck();
@@ -1571,7 +1564,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver38 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver40 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1609,14 +1602,11 @@ Object.keys(obj.learned).forEach(k => { if(k && obj.learned[k]) nl[k] = true;});
 }
 if(obj.check && typeof obj.check === "object"){
 Object.keys(obj.check).forEach(k => { if(k && obj.check[k]) ns[k] = true;});
-} else if(obj.star && typeof obj.star === "object"){
-// ver35〜37のバックアップ：元の★でない語に付けた★だけチェックに移す
-DATA.forEach(e => { if(obj.star[fkey(e)] === true && !e.star) ns[fkey(e)] = true;});
 }
 // SMART のキーだけを置き換える。存在しないキーは掃除する。
 // 覚えたがない古いバックアップでは、今の覚えたを消さずに残す。
 const hasLearned = !!(obj.learned && typeof obj.learned === "object" && !Array.isArray(obj.learned));
-const hasStar = !!((obj.check && typeof obj.check === "object" && !Array.isArray(obj.check)) || (obj.star && typeof obj.star === "object" && !Array.isArray(obj.star)));
+const hasStar = !!(obj.check && typeof obj.check === "object" && !Array.isArray(obj.check));
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 if(hasLearned){ for (const k in learned){ if(isSmartKey(k)) delete learned[k];}}
 if(hasStar){ for (const k in checks){ if(isSmartKey(k)) delete checks[k];}}

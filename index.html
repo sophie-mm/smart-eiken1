@@ -268,15 +268,18 @@ button.blkbtn{height:32px}
 #cefrfilter button{font-size:14px;padding:8px 12px;margin:0}
 #f-staronly{border-color:#fcd34d;color:#92400e;font-weight:bold}
 #f-staronly.on{background:#f59e0b;border-color:#d97706;color:#fff}
+#f-checkonly{border-color:#86efac;color:#166534;font-weight:bold}
+#f-checkonly.on{background:#16a34a;border-color:#15803d;color:#fff}
 div.wlrow{padding:0;background:transparent;border:none;box-shadow:none}
 .wlmain{flex:1;display:flex;align-items:center;gap:8px;text-align:left;margin:0;min-width:0;font-size:15px;padding:8px 12px}
-.wlstar{flex:none;margin:0;padding:8px 12px;font-size:18px;line-height:1;color:#8aa695}
-.wlstar.on{color:#d97706;background:#fef3c7;border-color:#fcd34d}
-button.starbadge{border:none;cursor:pointer;font-family:inherit}
-button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
-#starbtn{border:2px solid #fcd34d;color:#92400e;font-weight:bold}
-#starbtn.on{background:#f59e0b;border-color:#d97706;color:#fff}
-@media (max-width:640px){#cefrfilter{gap:6px}#cefrfilter button{padding:10px 10px}.wlmain{font-size:14px;padding:10px}.wlstar{padding:10px}}
+.wlcheck{flex:none;margin:0;padding:8px 12px;font-size:18px;line-height:1;color:#8aa695}
+.wlcheck.on{color:#fff;background:#16a34a;border-color:#15803d}
+button.checkbadge{border:none;cursor:pointer;font-family:inherit;background:#e7ede9;color:#7a8b7f}
+button.checkbadge.on{background:#dcfce7;color:#166534}
+#checkbtn{border:2px solid #86efac;color:#166534;font-weight:bold}
+#checkbtn.on{background:#16a34a;border-color:#15803d;color:#fff}
+.sheetstar{color:#d97706;font-size:12px}
+@media (max-width:640px){#cefrfilter{gap:6px}#cefrfilter button{padding:10px 10px}.wlmain{font-size:14px;padding:10px}.wlcheck{padding:10px}}
 /* --- ver36: チェックシート --- */
 .sheetcontrols{background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;box-shadow:0 4px 14px rgba(22,101,52,.12)}
 .sheetcontrols .sheettitle{font-weight:bold;color:#14532d;font-size:16px}
@@ -291,8 +294,8 @@ button.starbadge:not(.on){background:#e7ede9;color:#7a8b7f}
 .sheetitem{display:flex;align-items:center;gap:6px;font-size:14px;padding:3px 6px;border-radius:8px;cursor:pointer;min-width:0}
 .sheetitem span{overflow-wrap:anywhere}
 .sheetitem:hover{background:#f0fdf4}
-.sheetitem:has(input:checked){background:#fef3c7;font-weight:bold}
-.sheetitem input{width:17px;height:17px;flex:none;accent-color:#d97706;cursor:pointer}
+.sheetitem:has(input:checked){background:#dcfce7;font-weight:bold}
+.sheetitem input{width:17px;height:17px;flex:none;accent-color:#16a34a;cursor:pointer}
 @media (max-width:640px){.sheetgrid{grid-template-columns:repeat(2,1fr)}.sheetgrid.phrasegrid{grid-template-columns:1fr}.sheetitem{font-size:13px;padding:5px 4px}}
 @media print{
 body{background:#fff !important;max-width:none;margin:0;padding:0}
@@ -306,7 +309,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 .sheetitem:has(input:checked){background:none}
 }
 </style></head><body>
-<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver37</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
+<h1>SMART 英検1級 語彙 <span class="ttl-badge">SMART ver38</span><span class="ttl-badge ver">ver8.6</span><span class="ttl-badge" id="dailycount">今日 0回</span><span id="hdrnav"><button id="hdr-list" class="hdbtn" onclick="showWordList()">一覧</button><button id="hdr-top" class="hdbtn" onclick="showOverview()">TOP画面へ</button><button id="hdr-back" class="hdbtn" onclick="showOverview()">TOP画面へ</button></span></h1>
 <div id="cefrfilter" class="filterbox">
 <span class="cefrtitle">絞り込み</span>
 <label>カテゴリ <select id="catsel">
@@ -341,13 +344,14 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <option value="phrase">フレーズ・句動詞</option>
 </select></label>
 <button id="f-staronly" onclick="toggleStarOnly()">★だけ</button>
+<button id="f-checkonly" onclick="toggleCheckOnly()">☑だけ</button>
 <span id="cefr-count" class="score"></span>
 <button id="cefr-start" class="startbtn" onclick="enterFilterStudy()">学習スタート</button>
 <button id="cefr-list" onclick="enterFilterList()">一覧</button>
 <button id="cefr-clear" onclick="clearTopFilter()">クリア</button>
 <button id="sheet-open" onclick="showSheet()">☑ チェックシート</button>
 </div>
-<div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="starcount" class="score" style="background:#fef3c7;color:#92400e"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
+<div class="headpills"><span id="learnedcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="flagcount" class="score"></span><span id="misscount" class="score" style="background:#ffe4e6;color:#9f1239"></span><span id="starcount" class="score" style="background:#fef3c7;color:#92400e"></span><span id="checkcount" class="score" style="background:#dcfce7;color:#166534"></span><span id="reviewqpill" class="score" style="background:#ffedd5;color:#9a3412;display:none"></span></div>
 <div id="searchbox" style="margin-top:6px">
 <input type="text" id="search" placeholder="検索：英単語・意味（例：hatch / 企てる）">
 <div id="searchres" class="searchres"></div>
@@ -408,15 +412,14 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <option value="追加">自分で追加</option>
 </select></label>
 <span id="sheet-count" class="score"></span>
-<button onclick="sheetBulk(true)">表示中全部に★</button>
-<button onclick="sheetBulk(false)">表示中の★を外す</button>
-<button onclick="sheetClearAllStars()">全★解除</button>
-<button onclick="sheetResetStars()">元の★に戻す</button>
+<button onclick="sheetBulk(true)">表示中全部チェック</button>
+<button onclick="sheetBulk(false)">表示中のチェックを外す</button>
+<button onclick="sheetClearAllChecks()">全チェック解除</button>
 <button id="sheet-undo" onclick="sheetUndoBulk()" disabled>元に戻す</button>
 <button onclick="window.print()">印刷</button>
 <button onclick="showOverview()">← TOP画面へ</button>
 </div>
-<p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェック＝★で、そのまま保存されます。勉強はTOP画面の絞り込みで「★だけ」＋カテゴリを選んでね。</p>
+<p class="sheetnote">英語だけ見て、分からないものにチェックしてね。チェックは★とは別の印で、そのまま保存されます。元の★（優先度の高い語）は消えません。勉強はTOP画面の絞り込みで「☑だけ」＋カテゴリを選んでね。</p>
 <div id="sheetbody"></div>
 </div>
 <div id="customview" style="display:none">
@@ -445,7 +448,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <button id="helpback" onclick="showMain()">← 戻る</button>
 <h2>使い方</h2>
 <h3>このアプリについて</h3>
-<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★」は、リストで★がついている語についています。★は自分で付けたり外したりできます（下の「★」参照）。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
+<p>英検1級の単語リスト（ver8.6）から作った学習アプリ「SMART」のプロトタイプです。単語15,169語と、句動詞などのフレーズ2,042件が入っています。単語のカードに表示される No. はリストの通しNoです。フレーズの No. は種類ごとの番号です。「★」は、リストで優先度の高い語についている印で、消したり付けたりはできません。分からない語には、★とは別にチェック（☑）を付けられます（下の「チェックシート」参照）。この「使い方」は、TOP画面の上の「使い方」ボタンと、勉強画面の下の「使い方」ボタンから開けます。文字はUDデジタル教科書体 NKで表示します（入っている端末でのみ）。</p>
 <h3>ブロックの見方</h3>
 <ul>
 <li>単語は、出題パターンと品詞・レベルで分けた 180ブロックに分かれています。1ブロックは最大100語です。</li>
@@ -474,15 +477,15 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <li>3：頭文字モードで「＋1字」と同じく1文字表示します。</li>
 <li>4：頭文字モードで「全部表示」と同じく全部表示します。</li>
 <li>5：4択クイズ・スペリングのときにだけ、✕間違えたの回数を1増やします。単語・頭文字モードでは使えません（覚えてない [2] を使ってください）。</li>
-<li>6：★を付けたり外したりします。</li>
+<li>6：チェック（☑）を付けたり外したりします。</li>
 <li>0：しばらく出さない（3日間出てこないようにします）。</li>
 </ul>
 <h3>絞り込み（TOP画面）</h3>
-<p>タイトルの下でカテゴリ・CEFR・品詞を選ぶと、あう語の数が表示されます。「★だけ」とカテゴリを組み合わせれば、「★だけ＋最重要」「★だけ＋長文対策」のように勉強できます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
+<p>タイトルの下でカテゴリ・CEFR・品詞を選ぶと、あう語の数が表示されます。「★だけ」や「☑だけ」とカテゴリを組み合わせれば、「☑だけ＋最重要」「☑だけ＋長文対策」のように勉強できます。「学習スタート」で、その語だけを勉強できます（アルファベット順）。「一覧」で一覧も見られます。「★だけ」を押すと、★のついた語だけに絞れます。CEFRの「1級帯」は0-(1級)・C2・C1をまとめたものです。品詞は、その品詞の使い方がある語があてはまります（たとえば名詞でも動詞の使い方があれば「動詞」にも入ります）。フレーズ・句動詞にはCEFRと品詞のデータがないので、CEFR「全部」・品詞「全部」か「フレーズ・句動詞」のときだけ入ります。今までのブロック選択はそのまま使えます。</p>
 <h3>チェックシート</h3>
-<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェックすると★がつき、チェックを外すと★が消えます。カテゴリで表示を切り替えたり、表示中全部に★を付けたり外したり、全★解除や元の★へのリセットもできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
-<h3>★</h3>
-<p>単語・頭文字モードの「★ [6]」ボタン、カードの「★／☆」バッジ、一覧の右の★／☆で、★を付けたり外したりできます。最初はリストの★がついていて、付け外しはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★の数が表示されます。</p>
+<p>TOP画面の「☑ チェックシート」で、アプリ全体を英語だけで一覧できます。分からないものにチェック（☑）を付けられます。チェックは★とは別の印で、元の★は消えません。カテゴリで表示を切り替えたり、表示中全部にチェックを付けたり外したり、全チェック解除もできます（元に戻す付き）。印刷ボタンでそのまま印刷もできます。</p>
+<h3>★とチェック（☑）</h3>
+<p>「★」はリストで優先度の高い語の印で、消したり付けたりはできません。チェック（☑）はそれとは別に、分からない語に自分で付ける印です。単語・頭文字モードの「☑ チェック [6]」ボタン、カードのチェックバッジ、一覧の右の☑／☐、チェックシートで付け外しできます。チェックはブラウザに保存され、バックアップにも含まれます。タイトルの下のピルに★と☑の数が表示されます。</p>
 <h3>絞り込み（勉強画面）</h3>
 <ul>
 <li>間違え：間違えた回数が1回以上／3回以上／5回以上のものだけを表示します。</li>
@@ -496,7 +499,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <li>4つのモードで共通です。単語モードでつけた印は、頭文字モード・4択クイズ・スペリングでも同じ印として表示されます。ボタンは単語モードと頭文字モードにありますが、「1」「2」キーならどのモードでもつけられます。スペリングで正解すると自動で「覚えた」がつきます。</li>
 <li>覚えたにしたものは、ブロックを1周するまで勉強では出てきません。1周したらまた出てきます。単語一覧にはずっと表示されます。</li>
 <li>印はブラウザに保存されます。SMARTは自分だけの保存場所を使うので、最初は空の状態から始まります。</li>
-<li>「★」は最初はリストのデータによるもので、自分で付け外しできます。「覚えた」「覚えてない」とは別のものです。</li>
+<li>「★」はリストのデータによる優先度の印で、付け外しはできません。チェック（☑）は自分で付ける印です。どちらも「覚えた」「覚えてない」とは別のものです。</li>
 </ul>
 <h3>復習タイム</h3>
 <ul>
@@ -520,7 +523,7 @@ h1,.headpills,#searchbox,#cefrfilter,#overview,#wordlist,#studyview,#helpview,#c
 <h3>ピル（覚えてない n語／✓ 覚えた n語／✕ n語）</h3>
 <p>「覚えてない n語」は覚えてないにした単語・フレーズの数、「✓ 覚えた n語」は覚えたにした単語・フレーズの数、「✕ n語」は間違えた回数が1回以上ある単語・フレーズの数です。タイトルの横の「今日 n回」は、今日見たカードの数です。違うカードが表示されるたびに1増えます。日付が変わると0に戻ります。</p>
 <h3>バックアップ</h3>
-<p>「バックアップ保存」で、覚えてない・覚えた・間違えた回数・★の付け外し・復習待ち・出さない設定・追加した単語をJSONファイルに書き出せます。「バックアップ読込」で、そのファイルを読み込んで置き換えられます。形式がちがうファイルは読み込めません（何も変わりません）。</p>
+<p>「バックアップ保存」で、覚えてない・覚えた・間違えた回数・チェック・復習待ち・出さない設定・追加した単語をJSONファイルに書き出せます。「バックアップ読込」で、そのファイルを読み込んで置き換えられます。形式がちがうファイルは読み込めません（何も変わりません）。</p>
 <h3>データの保存について</h3>
 <p>覚えてない・覚えたの印と間違えた回数はブラウザに保存されます。SMARTは自分だけの保存場所を使うので、最初は空の状態から始まります。ブラウザや端末が違うと引き継がれません。ブラウザのデータを消すと消えてしまいます。勉強画面の下の「ブラウザのデータをリセット」ボタンからも消せます（押すと確認が出ます）。</p>
 <h3>利用条件</h3>
@@ -584,7 +587,7 @@ try { const mf = JSON.parse(localStorage.getItem(FLAG_MIRROR_KEY) || "{}"); if(m
 }
 let currentBlock = 1, view = "overview", returnView = "overview";
 let flagOnly = false, shuffle = false;
-let cefrSel = "all", posSel = "all", starOnly = false, catSel = "all";
+let cefrSel = "all", posSel = "all", starOnly = false, checkOnly = false, catSel = "all";
 let sheetCat = "all", sheetUndo = null;
 let studySource = "block", listSource = "block";
 let missMin = 0;
@@ -608,20 +611,36 @@ try { const ml = JSON.parse(localStorage.getItem(LEARNED_MIRROR_KEY) || "{}"); i
 }
 function saveLearned(){ try { const t = JSON.stringify(learned); localStorage.setItem(LEARNED_KEY, t); localStorage.setItem(LEARNED_MIRROR_KEY, t);} catch(e){}}
 function learnedCount(){ return Object.keys(learned).filter(k => learned[k] && CUR_KEYS.has(k)).length;}
-const STAR_KEY = "eiken1smart_star_v1";
-const STAR_MIRROR_KEY = "eiken1smart_star_mirror_v1";
-let starOverrides = {};
-try { starOverrides = JSON.parse(localStorage.getItem(STAR_KEY) || "{}") || {};} catch(e) { starOverrides = {};}
-if(!Object.keys(starOverrides).length){
-try { const ms = JSON.parse(localStorage.getItem(STAR_MIRROR_KEY) || "{}"); if(ms && typeof ms === "object" && Object.keys(ms).length) starOverrides = ms;} catch(e){}
-}
-function saveStar(){ try { const t = JSON.stringify(starOverrides); localStorage.setItem(STAR_KEY, t); localStorage.setItem(STAR_MIRROR_KEY, t);} catch(e){}}
-function isStarred(e){ const k = fkey(e); return Object.prototype.hasOwnProperty.call(starOverrides, k)? !!starOverrides[k]: !!e.star;}
+// 元の★はリストの優先度で、表示専用（消したり付けたりしない）。
+function isStarred(e){ return !!e.star;}
 function starCount(){ return DATA.filter(isStarred).length;}
-function setStar(e, on, save){ const k = fkey(e); if(on === !!e.star) delete starOverrides[k]; else starOverrides[k] = on; if(save !== false) saveStar();}
-function toggleStarEntry(e){ setStar(e, !isStarred(e));}
-function toggleStarCurrent(){ const e = cur(); if(!e) return; toggleStarEntry(e); updateTopFilterCount(); render();}
-function toggleStarInList(di){ toggleStarEntry(DATA[di]); updateTopFilterCount(); renderWordList();}
+// チェック（☑）は★とは別の印。分からない語につける。
+const CHECK_KEY = "eiken1smart_check_v1";
+const CHECK_MIRROR_KEY = "eiken1smart_check_mirror_v1";
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}") || {};} catch(e) { checks = {};}
+if(!Object.keys(checks).length){
+try { const mc = JSON.parse(localStorage.getItem(CHECK_MIRROR_KEY) || "{}"); if(mc && typeof mc === "object" && Object.keys(mc).length) checks = mc;} catch(e){}
+}
+function saveCheck(){ try { const t = JSON.stringify(checks); localStorage.setItem(CHECK_KEY, t); localStorage.setItem(CHECK_MIRROR_KEY, t);} catch(e){}}
+// ver35〜37で★を付け外ししていた分の引き継ぎ：元の★でない語に付けた★は
+// チェックに移し、元の★を外していた分は捨てて元の★に戻す。
+try {
+const oldStar = JSON.parse(localStorage.getItem("eiken1smart_star_v1") || localStorage.getItem("eiken1smart_star_mirror_v1") || "{}");
+if(oldStar && typeof oldStar === "object"){
+let migrated = false;
+DATA.forEach(e => { if(oldStar[fkey(e)] === true && !e.star && !checks[fkey(e)]){ checks[fkey(e)] = true; migrated = true;}});
+if(migrated) saveCheck();
+}
+localStorage.removeItem("eiken1smart_star_v1");
+localStorage.removeItem("eiken1smart_star_mirror_v1");
+} catch(e){}
+function isChecked(e){ return !!checks[fkey(e)];}
+function checkCount(){ return Object.keys(checks).filter(k => checks[k] && CUR_KEYS.has(k)).length;}
+function setCheck(e, on, save){ const k = fkey(e); if(on) checks[k] = true; else delete checks[k]; if(save !== false) saveCheck();}
+function toggleCheckEntry(e){ setCheck(e, !isChecked(e));}
+function toggleCheckCurrent(){ const e = cur(); if(!e) return; toggleCheckEntry(e); updateTopFilterCount(); render();}
+function toggleCheckInList(di){ toggleCheckEntry(DATA[di]); updateTopFilterCount(); renderWordList();}
 const MISS_KEY = "eiken1smart_miss_v1";
 let miss = {};
 try { miss = JSON.parse(localStorage.getItem(MISS_KEY) || "{}") || {};} catch(e) { miss = {};}
@@ -635,7 +654,7 @@ return changed;
 if (pruneStore(flags)) saveFlags();
 if (pruneStore(miss)) saveMiss();
 if (pruneStore(learned)) saveLearned();
-if (pruneStore(starOverrides)) saveStar();
+if (pruneStore(checks)) saveCheck();
 const REVIEW_KEY = "eiken1smart_reviewq_v1";
 let reviewq = [];
 try { const q = JSON.parse(localStorage.getItem(REVIEW_KEY) || "[]"); if(Array.isArray(q)) reviewq = q;} catch(e) { reviewq = [];}
@@ -724,6 +743,7 @@ document.getElementById("flagcount").textContent = "覚えてない " + flagCoun
 document.getElementById("learnedcount").textContent = "✓ 覚えた " + learnedCount() + "語";
 document.getElementById("misscount").textContent = "✕ " + missCountAll() + "語";
 document.getElementById("starcount").textContent = "★ " + starCount().toLocaleString() + "語";
+document.getElementById("checkcount").textContent = "☑ " + checkCount().toLocaleString() + "語";
 updateTopFilterCount();
 }
 // ヘッダー（今日＊回の右）のボタンは画面ごとに表示：
@@ -776,13 +796,13 @@ return code.indexOf(posSel) >= 0;
 }
 function entryGroup(e){ const b = BLOCK_BY_NO.get(e.blk); return b? b.g: "";}
 function catMatch(e){ return catSel === "all" || entryGroup(e) === catSel;}
-function matchesTopFilter(e){ return catMatch(e) && cefrMatch(e) && posMatch(e) && (!starOnly || isStarred(e));}
+function matchesTopFilter(e){ return catMatch(e) && cefrMatch(e) && posMatch(e) && (!starOnly || isStarred(e)) && (!checkOnly || isChecked(e));}
 function topFilterEntries(){ return DATA.filter(matchesTopFilter).sort(cmpWord);}
 function topFilterLabel(){
 const g = {"all":"","両方":"最重要・","語彙のみ":"語彙対策・","長文のみ":"長文対策・","なし":"補強用・","フレーズ":"フレーズ・句動詞・","追加":"自分で追加・"}[catSel];
 const c = {"all":"CEFR全部","band1":"1級帯","1kyu":"0-(1級)","C2":"C2","C1":"C1","B2":"B2","B1":"B1","A2":"A2","A1":"A1"}[cefrSel];
 const p = {"all":"品詞全部","1":"名詞","verb":"動詞","2":"vi.","3":"vt.","4":"形容詞","5":"副詞","other":"その他","phrase":"フレーズ・句動詞"}[posSel];
-return g + c + "・" + p + (starOnly? "・★だけ": "");
+return g + c + "・" + p + (starOnly? "・★だけ": "") + (checkOnly? "・☑だけ": "");
 }
 function updateTopFilterCount(){
 const n = topFilterEntries().length;
@@ -793,8 +813,12 @@ if(st) st.disabled = n === 0;
 if(li) li.disabled = n === 0;
 const sb = document.getElementById("f-staronly");
 if(sb) sb.className = starOnly? "on": "";
+const cb = document.getElementById("f-checkonly");
+if(cb) cb.className = checkOnly? "on": "";
 const sc = document.getElementById("starcount");
 if(sc) sc.textContent = "★ " + starCount().toLocaleString() + "語";
+const cc = document.getElementById("checkcount");
+if(cc) cc.textContent = "☑ " + checkCount().toLocaleString() + "語";
 }
 function onTopFilterChange(){
 catSel = document.getElementById("catsel").value;
@@ -803,8 +827,9 @@ posSel = document.getElementById("possel").value;
 updateTopFilterCount();
 }
 function toggleStarOnly(){ starOnly = !starOnly; updateTopFilterCount();}
+function toggleCheckOnly(){ checkOnly = !checkOnly; updateTopFilterCount();}
 function clearTopFilter(){
-catSel = "all"; cefrSel = "all"; posSel = "all"; starOnly = false;
+catSel = "all"; cefrSel = "all"; posSel = "all"; starOnly = false; checkOnly = false;
 document.getElementById("catsel").value = "all";
 document.getElementById("cefrsel").value = "all";
 document.getElementById("possel").value = "all";
@@ -828,9 +853,9 @@ showView("wordlist");
 function sheetEntries(){ return DATA.filter(e => sheetCat === "all" || entryGroup(e) === sheetCat);}
 function updateSheetCounts(){
 const entries = sheetEntries();
-const shownStar = entries.filter(isStarred).length;
+const shownCheck = entries.filter(isChecked).length;
 const el = document.getElementById("sheet-count");
-if(el) el.textContent = "★ " + starCount().toLocaleString() + "語（表示中 " + entries.length.toLocaleString() + "件・うち★ " + shownStar.toLocaleString() + "件）";
+if(el) el.textContent = "☑ " + checkCount().toLocaleString() + "語（表示中 " + entries.length.toLocaleString() + "件・うち☑ " + shownCheck.toLocaleString() + "件）";
 const ub = document.getElementById("sheet-undo");
 if(ub){ ub.disabled = !sheetUndo; ub.textContent = sheetUndo? "元に戻す（" + sheetUndo.label + "）": "元に戻す";}
 }
@@ -847,7 +872,7 @@ const isPhrase = b && b.g === "フレーズ";
 h += '<div class="sheetblock"><h3>ブロックNo.' + curBlk + '　' + esc(b? GROUP_LABEL[b.g]: "") + (b && b.c? '・' + esc(b.c): '') + (b && BAND_LABEL[b.b]? '・' + esc(BAND_LABEL[b.b]): '') + '（' + (b? b.cnt: "") + '件）</h3>';
 h += '<div class="sheetgrid' + (isPhrase? ' phrasegrid': '') + '">';
 }
-h += '<label class="sheetitem"><input type="checkbox" data-i="' + e._i + '" onchange="sheetToggle(this)"' + (isStarred(e)? ' checked': '') + '><span>' + esc(e.w) + '</span></label>';
+h += '<label class="sheetitem"><input type="checkbox" data-i="' + e._i + '" onchange="sheetToggle(this)"' + (isChecked(e)? ' checked': '') + '><span>' + esc(e.w) + (e.star? ' <span class="sheetstar">★</span>': '') + '</span></label>';
 });
 if(curBlk !== null) h += '</div></div>';
 if(!entries.length) h = '<p class="note">このカテゴリにはまだありません。</p>';
@@ -862,41 +887,33 @@ showView("sheet");
 function sheetToggle(input){
 const e = DATA[Number(input.dataset.i)];
 if(!e) return;
-setStar(e, !!input.checked);
+setCheck(e, !!input.checked);
 updateSheetCounts();
 updateTopFilterCount();
 }
-function sheetSnapshot(label){ sheetUndo = {label: label, data: JSON.stringify(starOverrides)};}
+function sheetSnapshot(label){ sheetUndo = {label: label, data: JSON.stringify(checks)};}
 function sheetBulk(on){
 const entries = sheetEntries();
-if(!on && !confirm("表示中の " + entries.length.toLocaleString() + "件の★を全部外しますか？")) return;
-sheetSnapshot(on? "表示中全部に★": "表示中の★を外す");
-entries.forEach(e => setStar(e, on, false));
-saveStar();
+if(!on && !confirm("表示中の " + entries.length.toLocaleString() + "件のチェックを全部外しますか？")) return;
+sheetSnapshot(on? "表示中全部チェック": "表示中のチェックを外す");
+entries.forEach(e => setCheck(e, on, false));
+saveCheck();
 renderSheet();
 updateTopFilterCount();
 }
-function sheetClearAllStars(){
-if(!confirm("全部の★（" + starCount().toLocaleString() + "語）を解除しますか？元のリストの★も消えます。「元に戻す」か「元の★に戻す」で復旧できます。")) return;
-sheetSnapshot("全★解除");
-DATA.forEach(e => setStar(e, false, false));
-saveStar();
-renderSheet();
-updateTopFilterCount();
-}
-function sheetResetStars(){
-if(!confirm("自分で付け外しした★をリセットして、元のリストの★に戻しますか？")) return;
-sheetSnapshot("元の★に戻す");
-starOverrides = {};
-saveStar();
+function sheetClearAllChecks(){
+if(!confirm("全部のチェック（" + checkCount().toLocaleString() + "語）を解除しますか？元の★は消えません。「元に戻す」で復旧できます。")) return;
+sheetSnapshot("全チェック解除");
+checks = {};
+saveCheck();
 renderSheet();
 updateTopFilterCount();
 }
 function sheetUndoBulk(){
 if(!sheetUndo) return;
-try { starOverrides = JSON.parse(sheetUndo.data) || {};} catch(e) { starOverrides = {};}
+try { checks = JSON.parse(sheetUndo.data) || {};} catch(e) { checks = {};}
 sheetUndo = null;
-saveStar();
+saveCheck();
 renderSheet();
 updateTopFilterCount();
 }
@@ -989,10 +1006,11 @@ const k = fkey(e);
 const mc = lm[k] || 0;
 h += '<div class="wlrow"><button class="wlmain" onclick="startStudyAtWord(' + e._i + ')"><span class="wlw">' + esc(e.w) + '</span>'
 + '<span class="wlm">' + esc(e.mean) + '</span>'
++ (e.star? '<span class="badge badge-star">★</span>': '')
 + (ll[k]? '<span class="badge badge-learned">✓ 覚えた</span>': '')
 + (lf[k]? '<span class="badge badge-notlearned">覚えてない</span>': '')
 + (mc? '<span class="badge badge-miss">✕ ' + mc + '回</span>': '')
-+ '</button><button class="wlstar' + (isStarred(e)? ' on': '') + '" onclick="toggleStarInList(' + e._i + ')" title="★の付け外し">' + (isStarred(e)? '★': '☆') + '</button></div>';
++ '</button><button class="wlcheck' + (isChecked(e)? ' on': '') + '" onclick="toggleCheckInList(' + e._i + ')" title="チェックの付け外し">' + (isChecked(e)? '☑': '☐') + '</button></div>';
 });
 document.getElementById("wordlist").innerHTML = h;
 }
@@ -1106,8 +1124,9 @@ return e.exj.split("\n").map(l => '<div class="exjp">' + esc(l) + '</div>').join
 }
 function metaHtml(e){
 const src = e.src? esc(e.src): "なし";
-const starred = isStarred(e);
-const star = '<button class="badge badge-star starbadge' + (starred? ' on': '') + '" onclick="toggleStarCurrent()" title="★の付け外し [6]">' + (starred? '★': '☆') + '</button>';
+const star = e.star? '<span class="badge badge-star">★</span>': "";
+const checked = isChecked(e);
+const checkBadge = '<button class="badge checkbadge' + (checked? ' on': '') + '" onclick="toggleCheckCurrent()" title="チェックの付け外し [6]">' + (checked? '☑ チェック': '☐ チェック') + '</button>';
 const lv = e.level? '<span class="badge badge-lav">レベル：' + esc(e.level) + '</span>': "";
 const basic = e.basic? '<span class="badge badge-basic">基礎語</span>': "";
 const mc = missCount(e);
@@ -1115,7 +1134,7 @@ const missBadge = mc? '<span class="badge badge-miss">✕ ' + mc + '回</span>':
 const learnedBadge = learned[fkey(e)]? '<span class="badge badge-learned">✓ 覚えた</span>': "";
 const notLearnedBadge = flags[fkey(e)]? '<span class="badge badge-notlearned">覚えてない</span>': "";
 const catLabel = (e.cat && e.cat!=="word")? esc(CAT_LABEL[e.cat]) + ' ': '';
-return '<div class="kw">' + catLabel + 'No.' + e.no + '　' + star + lv + basic + learnedBadge + notLearnedBadge + missBadge +
+return '<div class="kw">' + catLabel + 'No.' + e.no + '　' + star + checkBadge + lv + basic + learnedBadge + notLearnedBadge + missBadge +
 '<span class="badge badge-mint">出典：' + src + '</span></div>';
 }
 function render(){
@@ -1124,6 +1143,7 @@ document.getElementById("flagcount").textContent = "覚えてない " + flagCoun
 document.getElementById("learnedcount").textContent = "✓ 覚えた " + learnedCount() + "語";
 document.getElementById("misscount").textContent = "✕ " + missCountAll() + "語";
 document.getElementById("starcount").textContent = "★ " + starCount().toLocaleString() + "語";
+document.getElementById("checkcount").textContent = "☑ " + checkCount().toLocaleString() + "語";
 const qp = document.getElementById("reviewqpill");
 const qn = reviewCount();
 qp.textContent = "復習待ち " + qn + "語";
@@ -1196,7 +1216,7 @@ tools.innerHTML = flagButtonsHtml(e);
 function flagButtonsHtml(e){
 return '<button id="learnedbtn" class="' + (learned[fkey(e)]? "on": "") + '" onclick="toggleLearned()">✓ 覚えた [1]</button>'
 + '<button id="notlearnedbtn" class="' + (flags[fkey(e)]? "on": "") + '" onclick="toggleNotLearned()">覚えてない [2]</button>'
-+ '<button id="starbtn" class="' + (isStarred(e)? "on": "") + '" onclick="toggleStarCurrent()">' + (isStarred(e)? "★": "☆") + ' [6]</button>';
++ '<button id="checkbtn" class="' + (isChecked(e)? "on": "") + '" onclick="toggleCheckCurrent()">' + (isChecked(e)? "☑": "☐") + ' チェック [6]</button>';
 }
 function hintDisplay(w, n){
 let li = 0, out = "";
@@ -1485,15 +1505,15 @@ const l = learnedCount();
 const m = missCountAll();
 const q = reviewCount();
 const s = snoozeCount();
-const st = starCount();
-if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n★：" + st + "語（付け外しの記録も消え、リストの★に戻ります）\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
+const st = checkCount();
+if (!confirm("ブラウザに保存された単語とフレーズのデータをすべて削除しますか？\n覚えてない：" + n + "語\n覚えた：" + l + "語\n☑チェック：" + st + "語（元の★は消えません）\n✕ 間違えた：" + m + "語\n復習待ち：" + q + "語\n出さない設定：" + s + "語\n削除すると元に戻せません。")) return;
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 for (const k in learned){ if(isSmartKey(k)) delete learned[k];}
 for (const k in miss){ if(isSmartKey(k)) delete miss[k];}
 for (const k in snooze){ if(isSmartKey(k)) delete snooze[k];}
-for (const k in starOverrides){ if(isSmartKey(k)) delete starOverrides[k];}
+for (const k in checks){ if(isSmartKey(k)) delete checks[k];}
 reviewq = reviewq.filter(k => !isSmartKey(k));
-saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveStar();
+saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveCheck();
 const ck = cur()? fkey(cur()): null;
 buildList();
 if (ck) {
@@ -1514,13 +1534,13 @@ exportedAt: d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate())
 flagCount: flagCount(),
 learnedCount: learnedCount(),
 missCount: missCountAll(),
-starCount: starCount(),
+checkCount: checkCount(),
 flags: flags,
 learned: learned,
 miss: miss,
 reviewq: reviewq,
 snooze: snooze,
-star: starOverrides,
+check: checks,
 custom: customEntries
 }, null, 2);
 }
@@ -1535,7 +1555,7 @@ a.href = url;
 a.download = "eiken1smart_backup_" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + ".json";
 document.body.appendChild(a); a.click(); a.remove();
 setTimeout(() => URL.revokeObjectURL(url), 1000);
-showBackupMsg("バックアップを保存しました（覚えてない " + flagCount() + "件、覚えた " + learnedCount() + "件、間違え " + missCountAll() + "件、★ " + starCount() + "件）。");
+showBackupMsg("バックアップを保存しました（覚えてない " + flagCount() + "件、覚えた " + learnedCount() + "件、間違え " + missCountAll() + "件、☑ " + checkCount() + "件）。");
 } catch(e) {
 showBackupMsg("保存できませんでした。ブラウザの設定を確認してください。");
 }
@@ -1551,7 +1571,7 @@ obj.version!== 2 || obj.keys!== "eiken1smart" ||
 !obj.flags || typeof obj.flags!== "object" || Array.isArray(obj.flags) ||
 !obj.miss || typeof obj.miss!== "object" || Array.isArray(obj.miss)){
 if(obj && typeof obj === "object" && !Array.isArray(obj) && (obj.version!== 2 || obj.keys!== "eiken1smart")){
-showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver37 のバックアップだけ読み込めます。");
+showBackupMsg("読み込めませんでした：このバックアップは古い形式です。SMART ver14〜ver38 のバックアップだけ読み込めます。");
 return {ok: false, error: "old-format"};
 }
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
@@ -1569,6 +1589,10 @@ if(obj.learned!== undefined && (typeof obj.learned!== "object" || Array.isArray(
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
 return {ok: false, error: "bad-format"};
 }
+if(obj.check!== undefined && (typeof obj.check!== "object" || Array.isArray(obj.check))){
+showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
+return {ok: false, error: "bad-format"};
+}
 if(obj.star!== undefined && (typeof obj.star!== "object" || Array.isArray(obj.star))){
 showBackupMsg("読み込めませんでした：バックアップの形式がちがいます。");
 return {ok: false, error: "bad-format"};
@@ -1583,22 +1607,25 @@ Object.keys(obj.miss).forEach(k => { const v = obj.miss[k]; if(k && Number.isInt
 if(obj.learned && typeof obj.learned === "object"){
 Object.keys(obj.learned).forEach(k => { if(k && obj.learned[k]) nl[k] = true;});
 }
-if(obj.star && typeof obj.star === "object"){
-Object.keys(obj.star).forEach(k => { if(k && typeof obj.star[k] === "boolean") ns[k] = obj.star[k];});
+if(obj.check && typeof obj.check === "object"){
+Object.keys(obj.check).forEach(k => { if(k && obj.check[k]) ns[k] = true;});
+} else if(obj.star && typeof obj.star === "object"){
+// ver35〜37のバックアップ：元の★でない語に付けた★だけチェックに移す
+DATA.forEach(e => { if(obj.star[fkey(e)] === true && !e.star) ns[fkey(e)] = true;});
 }
 // SMART のキーだけを置き換える。存在しないキーは掃除する。
 // 覚えたがない古いバックアップでは、今の覚えたを消さずに残す。
 const hasLearned = !!(obj.learned && typeof obj.learned === "object" && !Array.isArray(obj.learned));
-const hasStar = !!(obj.star && typeof obj.star === "object" && !Array.isArray(obj.star));
+const hasStar = !!((obj.check && typeof obj.check === "object" && !Array.isArray(obj.check)) || (obj.star && typeof obj.star === "object" && !Array.isArray(obj.star)));
 for (const k in flags){ if(isSmartKey(k)) delete flags[k];}
 if(hasLearned){ for (const k in learned){ if(isSmartKey(k)) delete learned[k];}}
-if(hasStar){ for (const k in starOverrides){ if(isSmartKey(k)) delete starOverrides[k];}}
+if(hasStar){ for (const k in checks){ if(isSmartKey(k)) delete checks[k];}}
 for (const k in miss){ if(isSmartKey(k)) delete miss[k];}
 Object.assign(flags, nf);
 if(hasLearned) Object.assign(learned, nl);
-if(hasStar) Object.assign(starOverrides, ns);
+if(hasStar) Object.assign(checks, ns);
 Object.assign(miss, nm);
-pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(starOverrides);
+pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(checks);
 if(Array.isArray(obj.reviewq)){
 reviewq = [...new Set(obj.reviewq.filter(k => typeof k === "string"))]
 .filter(k => CUR_KEYS.has(k));
@@ -1613,15 +1640,15 @@ customEntries = obj.custom.filter(c => c && typeof c.w === "string" && c.w.trim(
 .map((c, i) => ({id: Number.isInteger(c.id)? c.id: i + 1, w: c.w, pos: c.pos || "フレーズ", mean: c.mean || "", ex: c.ex || "", exj: c.exj || ""}));
 saveCustomEntries();
 rebuildCustom();
-pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(starOverrides);
+pruneStore(flags); pruneStore(learned); pruneStore(miss); pruneStore(checks);
 reviewq = reviewq.filter(k => CUR_KEYS.has(k));
 }
-saveFlags(); saveLearned(); saveMiss(); saveReviewQ(); saveSnooze(); saveStar();
+saveFlags(); saveLearned(); saveMiss(); saveReviewQ(); saveSnooze(); saveCheck();
 buildList();
-const fc = flagCount(), lc = learnedCount(), mc = missCountAll(), sc = starCount();
-showBackupMsg("覚えてない " + fc + "件、覚えた " + lc + "件、間違え " + mc + "件、★ " + sc + "件を読み込みました。");
+const fc = flagCount(), lc = learnedCount(), mc = missCountAll(), sc = checkCount();
+showBackupMsg("覚えてない " + fc + "件、覚えた " + lc + "件、間違え " + mc + "件、☑ " + sc + "件を読み込みました。");
 updateTopFilterCount();
-return {ok: true, flagCount: fc, learnedCount: lc, missCount: mc, starCount: sc};
+return {ok: true, flagCount: fc, learnedCount: lc, missCount: mc, checkCount: sc};
 }
 function importBackupFile(file){
 if(!file) return;
@@ -1659,7 +1686,7 @@ const hits = DATA.filter(e => e.w.toLowerCase().includes(q) || e.mean.includes(q
 if(!hits.length){ box.innerHTML = '<p class="note">見つかりませんでした。</p>'; return;}
 let h = '<p class="note">' + hits.length + '件' + (hits.length>=50? "（最初の50件）": "") + ' — タップするとそのブロックへ移動します</p>';
 hits.forEach(e => {
-h += '<button onclick="jumpToWord(' + e._i + ')">【ブロックNo.' + e.blk + (e.cat!=="word"? '・' + CAT_LABEL[e.cat]: '') + '】' + (isStarred(e)? '★ ': '') + esc(e.w) + ' — ' + esc(e.mean) + '（No.' + e.no + '）</button>';
+h += '<button onclick="jumpToWord(' + e._i + ')">【ブロックNo.' + e.blk + (e.cat!=="word"? '・' + CAT_LABEL[e.cat]: '') + '】' + (e.star? '★ ': '') + (isChecked(e)? '☑ ': '') + esc(e.w) + ' — ' + esc(e.mean) + '（No.' + e.no + '）</button>';
 });
 box.innerHTML = h;
 }
@@ -1778,11 +1805,11 @@ if(currentBlock >= 204 && !BLOCK_BY_NO.has(currentBlock)) currentBlock = 1;
 }
 function migrateCustomKey(oldKey, newKey){
 if(oldKey === newKey) return;
-[flags, learned, miss, snooze, starOverrides].forEach(store => {
+[flags, learned, miss, snooze, checks].forEach(store => {
 if(store[oldKey] !== undefined){ store[newKey] = store[oldKey]; delete store[oldKey];}
 });
 reviewq = reviewq.map(k => k === oldKey? newKey: k);
-saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveStar();
+saveFlags(); saveLearned(); saveMiss(); saveSnooze(); saveReviewQ(); saveCheck();
 }
 function saveCustom(){
 const w = document.getElementById("cu-word").value.trim();
@@ -1876,7 +1903,7 @@ if (ev.repeat) return;
 if (t.tagName === "SELECT") return;
 if (t.id === "search" || t.id === "spellinput") return;
 if (!cur()) return;
-toggleStarCurrent(); return;
+toggleCheckCurrent(); return;
 }
 if (ev.key === "0") {
 if (ev.repeat) return;
